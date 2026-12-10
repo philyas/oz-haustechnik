@@ -1,4 +1,4 @@
-import { Component, OnInit, inject } from '@angular/core';
+import { Component, ElementRef, OnInit, inject } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { HttpClient } from '@angular/common/http';
 import { ReactiveFormsModule, FormBuilder, Validators } from '@angular/forms';
@@ -22,6 +22,7 @@ import { SITE } from '@app/core/constants/site.constants';
 export class QuotePageComponent implements OnInit {
   private readonly http = inject(HttpClient);
   private readonly fb = inject(FormBuilder);
+  private readonly host = inject(ElementRef<HTMLElement>);
 
   pricelist: Pricelist | null = null;
   step = 1;
@@ -64,6 +65,7 @@ export class QuotePageComponent implements OnInit {
     } else {
       this.step = 2;
     }
+    this.afterStepChange();
   }
 
   /** Aktueller Parameter im Konfigurationsschritt (Schritt 2) */
@@ -73,22 +75,29 @@ export class QuotePageComponent implements OnInit {
     return params[this.configSubStep] ?? null;
   }
 
-  /** Alle Schritte für die Anzeige: 1, 2.1, 2.2, …, 3 */
-  get stepIndicatorLabels(): string[] {
-    const labels: string[] = ['1'];
-    if (this.selectedService) {
-      const n = this.selectedService.parameters.length;
-      for (let i = 0; i < n; i++) labels.push(`2.${i + 1}`);
-    }
-    labels.push('3');
-    return labels;
+  /** Anzahl der Fragen im Detail-Schritt der gewählten Leistung */
+  get detailsCount(): number {
+    return this.selectedService?.parameters.length ?? 0;
   }
 
-  /** Index des aktuellen Schritts für die Anzeige (0-basiert) */
-  get currentStepIndex(): number {
-    if (this.step === 1) return 0;
-    if (this.step === 2) return 1 + this.configSubStep;
-    return this.stepIndicatorLabels.length - 1;
+  /** Auswahl als Liste für die Zusammenfassung */
+  get summaryItems(): { label: string; value: string }[] {
+    if (!this.selectedService) return [];
+    const items = [{ label: 'Leistung', value: this.selectedService.label }];
+    for (const p of this.selectedService.parameters) {
+      const v = this.parameterValues[p.id];
+      if (p.type === 'select' && typeof v === 'string') {
+        items.push({ label: p.label, value: this.getOptionLabel(p, v) });
+      } else if (p.type === 'range' && typeof v === 'number') {
+        items.push({ label: p.label, value: `${v} ${p.unit ?? ''}`.trim() });
+      }
+    }
+    return items;
+  }
+
+  /** Preis mit deutschem Tausenderpunkt, z. B. 8.500 */
+  get priceLabel(): string {
+    return this.estimatedPrice.toLocaleString('de-DE');
   }
 
   /** Option für Select-Parameter per Klick wählen und direkt zum nächsten Schritt */
@@ -107,12 +116,14 @@ export class QuotePageComponent implements OnInit {
       this.recalcPrice();
       this.step = 3;
     }
+    this.afterStepChange();
   }
 
   /** Zum vorherigen Konfigurations-Unterschritt oder zurück zur Leistungsauswahl */
   prevParam(): void {
     if (this.configSubStep > 0) {
       this.configSubStep--;
+      this.afterStepChange();
     } else {
       this.backToService();
     }
@@ -127,6 +138,7 @@ export class QuotePageComponent implements OnInit {
     this.selectedService = null;
     this.parameterValues = {};
     this.step = 1;
+    this.afterStepChange();
   }
 
   isSelectParam(p: PricelistParameter): p is PricelistParameterSelect {
@@ -162,10 +174,25 @@ export class QuotePageComponent implements OnInit {
   }
 
   backToParams(): void {
-    this.step = 2;
-    if (this.selectedService) {
-      this.configSubStep = Math.max(0, this.selectedService.parameters.length - 1);
+    if (!this.selectedService || this.selectedService.parameters.length === 0) {
+      this.backToService();
+      return;
     }
+    this.step = 2;
+    this.configSubStep = this.selectedService.parameters.length - 1;
+    this.afterStepChange();
+  }
+
+  /**
+   * Nach jedem Schrittwechsel: nach oben springen und die neue Frage fokussieren,
+   * damit sie auf dem Handy nicht oberhalb des sichtbaren Bereichs liegt.
+   */
+  private afterStepChange(): void {
+    setTimeout(() => {
+      window.scrollTo({ top: 0 });
+      const question = this.host.nativeElement.querySelector('.quote-step__question') as HTMLElement | null;
+      question?.focus({ preventScroll: true });
+    });
   }
 
   getSummaryLines(): string[] {

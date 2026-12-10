@@ -1,620 +1,347 @@
 @use 'styles/variables' as *;
 
-// Animationen: Fade-in beim Schritt- und Kachelwechsel
-@keyframes quoteStepFadeIn {
-  from {
-    opacity: 0;
-    transform: translateY(12px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
+// Angebotsrechner: eine Spalte, normale Seiten-Scrollbar (kein eigener
+// Scroll-Kasten), eine Frage pro Schritt. Nach jedem Schritt springt die
+// Seite nach oben (siehe afterStepChange), damit die Frage sichtbar ist.
 
-@keyframes quoteQuestionFadeIn {
-  from {
-    opacity: 0;
-    transform: translateY(8px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
-@keyframes quoteOptionFadeIn {
-  from {
-    opacity: 0;
-    transform: translateY(10px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
-.quote-page {
-  padding: calc(80px + $space-lg) $space-lg $space-xl;
-  background: $color-bg-alt;
+.quote {
+  // Volle Höhe, damit der Footer beim Schrittwechsel nicht hoch- und runterspringt
   min-height: 100vh;
+  min-height: 100svh;
+  padding: calc(84px + #{$space-lg}) 1.25rem $space-2xl;
   @media (min-width: $bp-md) {
-    height: 100vh;
-    padding-top: calc(80px + $space-md);
-    padding-bottom: $space-md;
-    display: flex;
-    flex-direction: column;
+    padding: calc(96px + #{$space-2xl}) $space-xl $space-3xl;
   }
 }
 
-.quote-page__inner {
-  max-width: $container-max;
+.quote__inner {
+  max-width: 46rem;
   margin: 0 auto;
-  width: 100%;
-  @media (min-width: $bp-md) {
-    flex: 1;
-    display: flex;
-    flex-direction: column;
-    min-height: 0;
+}
+
+.quote__title {
+  margin-bottom: $space-lg;
+  font-size: clamp(2rem, 6vw, 3rem);
+}
+
+.quote__lead {
+  margin-top: -$space-sm;
+  margin-bottom: $space-lg;
+  color: $color-text-muted;
+  @media (max-width: ($bp-sm - 1px)) {
+    font-size: 1rem;
   }
 }
 
-.quote-page__loading {
-  text-align: center;
+.quote__loading {
   color: $color-text-muted;
-  padding: $space-lg;
+}
+
+// ---------- Fortschritt ----------
+.quote-progress {
+  list-style: none;
   margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.375rem;
 }
 
-// Steps container (title + lead inside) – scrollbar wenn nötig, v. a. mobil/tablet
-.quote-steps {
-  background: $color-white;
-  border: 1px solid $color-line;
-  border-radius: $radius-lg;
-  padding: $space-lg;
-  max-height: calc(100vh - 80px - #{$space-lg} * 2);
-  overflow-y: auto;
-  -webkit-overflow-scrolling: touch;
-  @media (min-width: $bp-md) {
-    padding: $space-xl;
-    max-height: none;
-    flex: 1;
-    display: flex;
-    flex-direction: column;
-    min-height: 0;
-    overflow-y: auto;
-  }
-}
-
-.quote-steps__header {
-  text-align: center;
-  margin-bottom: $space-lg;
-  flex-shrink: 0;
-}
-
-.quote-steps__title {
-  margin: 0 0 $space-xs;
-  font-family: $font-display;
-  font-size: clamp(1.35rem, 3vw, 1.75rem);
-  font-weight: 700;
-  color: $color-text;
-  letter-spacing: -0.02em;
-}
-
-.quote-steps__lead {
-  margin: 0;
-  font-size: 0.9375rem;
-  line-height: 1.4;
-  color: $color-text-muted;
-}
-
-.quote-steps__indicator {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  flex-wrap: wrap;
-  gap: 0.35rem 0.5rem;
-  margin-bottom: $space-lg;
-}
-
-.quote-steps__dot {
-  min-width: 1.75rem;
-  height: 1.75rem;
-  padding: 0 0.35rem;
-  border-radius: 50%;
-  background: $color-bg;
-  color: $color-text-muted;
-  font-size: 0.75rem;
+.quote-progress__stage {
+  padding-top: 0.5rem;
+  border-top: 4px solid $color-line;
+  font-size: 0.875rem;
   font-weight: 600;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  transition: background 0.2s, color 0.2s;
+  color: $color-text-muted;
+}
 
-  transition: background 0.25s ease, color 0.25s ease;
+.quote-progress__stage--done {
+  border-top-color: $color-primary;
+}
 
-  &--active {
-    background: $color-primary;
-    color: $color-white;
+.quote-progress__stage--current {
+  border-top-color: $color-primary;
+  color: $color-ink;
+}
+
+// ---------- Schritt ----------
+@keyframes quoteStepIn {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
   }
 }
 
-.quote-steps__line {
-  width: 2.5rem;
-  height: 2px;
-  background: $color-bg;
-  border-radius: 2px;
-  transition: background 0.25s ease;
-
-  @media (min-width: $bp-sm) {
-    width: 3rem;
-  }
-
-  &--active {
-    background: $color-primary;
-  }
-}
-
-// Step sections – Fade-in beim Erscheinen
 .quote-step {
-  margin-bottom: 0;
-  animation: quoteStepFadeIn 0.4s ease-out;
-  @media (min-width: $bp-md) {
-    flex: 1;
-    display: flex;
-    flex-direction: column;
-    min-height: 0;
-  }
+  margin-top: $space-xl;
+  animation: quoteStepIn 0.2s ease-out;
 }
 
-// Schritt als Frage, zentriert und präsent
-.quote-step__header {
-  text-align: center;
-  margin-bottom: $space-xl;
-  animation: quoteQuestionFadeIn 0.35s ease-out 0.05s backwards;
+.quote-step__context {
+  margin-bottom: $space-xs;
+  font-size: 0.9375rem;
+  color: $color-text-muted;
 }
 
 .quote-step__question {
-  margin: 0 0 $space-sm;
-  font-family: $font-display;
-  font-size: clamp(1.25rem, 4vw, 1.5rem);
-  font-weight: 700;
-  letter-spacing: -0.02em;
-  line-height: 1.3;
-  color: $color-text;
-}
-
-.quote-step__sub {
-  margin: 0;
-  font-size: 0.9375rem;
-  color: $color-text-muted;
-  line-height: 1.4;
-}
-
-.quote-step__label {
-  margin: 0 0 $space-xs;
-  font-size: 0.75rem;
-  font-weight: 600;
-  text-transform: uppercase;
-  letter-spacing: 0.06em;
-  color: $color-primary;
-}
-
-.quote-step__hint {
-  margin: 0 0 $space-md;
-  font-size: 0.9375rem;
-  color: $color-text-muted;
-  line-height: 1.4;
-}
-
-.quote-step__hint--sm {
-  margin-bottom: $space-sm;
-  font-size: 0.875rem;
+  margin-bottom: $space-md;
+  font-size: clamp(1.6rem, 5vw, 2.1rem);
+  // Fokus wird per Skript gesetzt (Screenreader), kein sichtbarer Rahmen nötig
+  &:focus {
+    outline: none;
+  }
 }
 
 .quote-step__note {
-  margin: $space-md 0;
-  padding: $space-sm $space-md;
-  background: $color-bg;
-  border-radius: $radius-md;
-  font-size: 0.875rem;
+  margin-top: $space-md;
+  padding-left: 0.75rem;
+  border-left: 3px solid $color-line;
+  font-size: 0.9375rem;
   color: $color-text-muted;
-  line-height: 1.45;
 }
 
-.quote-step__actions,
-.quote-form__actions {
+.quote-step__actions {
   display: flex;
   flex-wrap: wrap;
-  gap: $space-sm;
-  margin-top: $space-md;
-  padding-top: $space-md;
-  border-top: 1px solid rgba(0, 0, 0, 0.06);
+  gap: 0.75rem;
+  margin-top: $space-lg;
+
+  .btn--primary {
+    flex: 1 1 auto;
+    @media (min-width: $bp-sm) {
+      flex: 0 1 auto;
+    }
+  }
 }
 
-// Option cards – einheitlich, eckiger mit leichter Rundung, ohne linken Rand
-$quote-tile-radius: 8px;
-
+// ---------- Antwort-Kacheln ----------
 .quote-options {
   display: grid;
-  gap: $space-lg;
-  grid-template-columns: 1fr;
-  grid-auto-rows: 1fr;
-  @media (min-width: $bp-md) {
-    grid-template-columns: repeat(2, 1fr);
-    gap: $space-xl;
+  gap: 0.625rem;
+  @media (min-width: $bp-sm) {
+    grid-template-columns: 1fr 1fr;
+    gap: 0.75rem;
   }
 }
 
 .quote-option {
   display: flex;
-  flex-direction: column;
-  justify-content: center;
+  align-items: center;
+  gap: 0.875rem;
   width: 100%;
-  min-height: 8rem;
-  height: 100%;
+  min-height: 3.5rem;
+  padding: 0.875rem 1rem;
+  font: inherit;
   text-align: left;
-  padding: $space-lg $space-xl;
+  color: $color-text;
   background: $color-white;
   border: 1px solid $color-line;
-  border-radius: $quote-tile-radius;
+  border-radius: $radius-lg;
   cursor: pointer;
-  transition: border-color 0.15s ease, background 0.15s ease;
-  animation: quoteOptionFadeIn 0.4s ease-out backwards;
-
-  @for $i from 0 through 11 {
-    .quote-options &:nth-child(#{$i + 1}) {
-      animation-delay: #{0.08s + $i * 0.04s};
-    }
-  }
+  transition: border-color 0.15s ease, background-color 0.15s ease;
 
   &:hover {
-    background: $color-bg;
     border-color: $color-primary;
+    background: $color-bg;
   }
+}
 
-  &:focus-visible {
+.quote-option__text {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+}
+
+.quote-option__title {
+  font-weight: 600;
+  font-size: 1.0625rem;
+  line-height: 1.3;
+  color: $color-ink;
+}
+
+.quote-option__desc {
+  font-size: 0.9375rem;
+  line-height: 1.4;
+  color: $color-text-muted;
+}
+
+.quote-option__chevron {
+  width: 1.25rem;
+  height: 1.25rem;
+  flex-shrink: 0;
+  color: $color-primary;
+}
+
+.quote-option__radio {
+  width: 1.25rem;
+  height: 1.25rem;
+  flex-shrink: 0;
+  border: 2px solid #9aa8b5;
+  border-radius: 50%;
+}
+
+.quote-option--selected {
+  border-color: $color-primary;
+  background: rgba($color-primary, 0.06);
+  box-shadow: inset 0 0 0 1px $color-primary;
+
+  .quote-option__radio {
+    border-color: $color-primary;
+    background: $color-primary;
+    box-shadow: inset 0 0 0 3px $color-white;
+  }
+}
+
+// ---------- Schieberegler ----------
+.quote-range {
+  padding: $space-lg 1.25rem $space-md;
+  background: $color-bg;
+  border: 1px solid $color-line;
+  border-radius: $radius-lg;
+}
+
+.quote-range__value {
+  display: block;
+  margin-bottom: $space-sm;
+  font-family: $font-display;
+  font-size: 2.5rem;
+  font-weight: 700;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+  color: $color-ink;
+}
+
+.quote-range__scale {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.875rem;
+  color: $color-text-muted;
+}
+
+// ---------- Zusammenfassung ----------
+.quote-summary {
+  margin-bottom: $space-xl;
+  padding: 1.25rem;
+  background: $color-bg-alt;
+  border-radius: $radius-lg;
+}
+
+.quote-summary__price {
+  margin-bottom: $space-xs;
+  font-family: $font-display;
+  font-size: clamp(2.25rem, 8vw, 3rem);
+  font-weight: 700;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+  color: $color-ink;
+}
+
+.quote-summary__hint {
+  margin-bottom: $space-md;
+  font-size: 0.9375rem;
+  color: $color-text-muted;
+}
+
+.quote-summary__list {
+  margin: 0;
+  border-top: 1px solid $color-line;
+}
+
+.quote-summary__row {
+  display: flex;
+  justify-content: space-between;
+  gap: $space-md;
+  padding: 0.5rem 0;
+  border-bottom: 1px solid $color-line;
+
+  dt {
+    color: $color-text-muted;
+  }
+  dd {
+    margin: 0;
+    font-weight: 600;
+    text-align: right;
+    color: $color-ink;
+  }
+}
+
+.quote-summary__note {
+  margin-top: 0.75rem;
+  font-size: 0.875rem;
+  color: $color-text-muted;
+}
+
+// ---------- Kontaktformular ----------
+.quote-form {
+  display: flex;
+  flex-direction: column;
+  gap: $space-md;
+}
+
+.quote-form__title {
+  font-size: 1.25rem;
+  font-weight: 600;
+}
+
+.quote-form__row {
+  display: grid;
+  gap: $space-md;
+  @media (min-width: $bp-sm) {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+.quote-form__field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+}
+
+.quote-form__label {
+  font-weight: 600;
+  font-size: 0.9375rem;
+  color: $color-ink;
+}
+
+.quote-form__optional {
+  font-weight: 400;
+  color: $color-text-muted;
+}
+
+.quote-form__input {
+  width: 100%;
+  padding: 0.7rem 0.8rem;
+  font: inherit; // ≥16px, damit iOS beim Antippen nicht zoomt
+  color: $color-text;
+  background: $color-white;
+  border: 1px solid #9aa8b5;
+  border-radius: $radius-md;
+  &::placeholder {
+    color: #8592a0;
+  }
+  &:focus {
     outline: none;
     border-color: $color-primary;
     box-shadow: 0 0 0 3px rgba($color-primary, 0.2);
   }
 }
 
-.quote-option__title {
-  font-size: 1.0625rem;
-  font-weight: 700;
-  letter-spacing: -0.01em;
-  color: $color-text;
-  margin-bottom: $space-xs;
-  line-height: 1.35;
-  overflow: hidden;
-  display: -webkit-box;
-  -webkit-line-clamp: 2;
-  -webkit-box-orient: vertical;
-}
-
-.quote-option__desc {
-  font-size: 0.9375rem;
-  color: $color-text-muted;
-  line-height: 1.45;
-  overflow: hidden;
-  display: -webkit-box;
-  -webkit-line-clamp: 2;
-  -webkit-box-orient: vertical;
-}
-
-// Option-Kacheln für Parameter (Schritt 2.1, 2.2, …)
-.quote-options--param {
-  gap: $space-lg;
-  grid-template-columns: repeat(auto-fill, minmax(12rem, 1fr));
-  grid-auto-rows: 1fr;
-  @media (min-width: $bp-md) {
-    grid-template-columns: repeat(auto-fill, minmax(14rem, 1fr));
-    gap: $space-xl;
-  }
-}
-
-.quote-option--param {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  justify-content: center;
-  gap: 0;
-  padding: $space-lg $space-xl;
-  min-height: 8rem;
-  height: 100%;
-  background: $color-white;
-  border: 1px solid $color-line;
-  border-radius: $quote-tile-radius;
-
-  .quote-option__title {
-    font-size: 1rem;
-    -webkit-line-clamp: 2;
-  }
-
-  &.quote-option--selected {
-    border-color: $color-primary;
-    background: rgba($color-primary, 0.07);
-    box-shadow: inset 0 0 0 1px $color-primary;
-  }
-}
-
-.quote-option__price {
-  font-size: 0.8125rem;
-  font-weight: 700;
-  color: $color-primary;
-  letter-spacing: 0.02em;
-}
-
-// Parameter form (compact)
-.quote-params {
-  display: flex;
-  flex-direction: column;
-  gap: $space-md;
-}
-
-.quote-param__label {
-  display: block;
-  font-size: 0.875rem;
-  font-weight: 600;
-  color: $color-text;
-  margin-bottom: $space-xs;
-}
-
-.quote-param__required {
-  color: $color-primary;
-}
-
-.quote-param__select {
-  width: 100%;
-  max-width: 18rem;
-  padding: $space-sm $space-md;
-  font-size: 0.9375rem;
-  border: 1px solid rgba(0, 0, 0, 0.12);
-  border-radius: $radius-md;
-  background: $color-white;
-  color: $color-text;
-
-  &:focus {
-    outline: none;
-    border-color: $color-primary;
-    box-shadow: 0 0 0 3px rgba($color-primary, 0.15);
-  }
-}
-
-.quote-param__range-wrap {
-  display: flex;
-  align-items: center;
-  gap: $space-md;
-  max-width: 22rem;
-}
-
-.quote-param__range {
-  flex: 1;
-  min-width: 0;
-  height: 6px;
-  accent-color: $color-primary;
-}
-
-.quote-param__value {
-  font-size: 0.9375rem;
-  font-weight: 600;
-  color: $color-text;
-  min-width: 3.5rem;
-}
-
-// Summary box (compact)
-.quote-summary {
-  padding: $space-md $space-lg;
-  background: $color-bg;
-  border-radius: $radius-md;
-  margin-bottom: $space-lg;
-}
-
-// Angebotsvorschlag am Ende: transparent, Preis nur hier
-.quote-summary--step3 {
-  padding: $space-md $space-lg;
-  margin-bottom: 0;
-  background: transparent;
-  border-radius: $radius-md;
-  border: 1px solid rgba(0, 0, 0, 0.06);
-  @media (min-width: $bp-md) {
-    margin-bottom: 0;
-    align-self: start;
-  }
-}
-
-.quote-summary__title {
-  margin: 0 0 $space-xs;
-  font-size: 0.9375rem;
-  font-weight: 700;
-  color: $color-text;
-}
-
-.quote-summary--step3 .quote-summary__title {
-  font-size: 0.8125rem;
-}
-
-.quote-summary__list {
-  margin: 0;
-  padding-left: 1.1rem;
-  font-size: 0.875rem;
-  color: $color-text-muted;
-  line-height: 1.5;
-}
-
-.quote-summary--step3 .quote-summary__list {
-  font-size: 0.8125rem;
-  line-height: 1.4;
-  padding-left: 1rem;
-}
-
-.quote-summary__item {
-  margin-bottom: 2px;
-}
-
-.quote-summary__price {
-  margin: $space-md 0 0;
-  padding-top: $space-md;
-  border-top: 1px solid rgba(0, 0, 0, 0.08);
-  font-size: 1.125rem;
-  font-weight: 700;
-  color: $color-primary;
-}
-
-.quote-summary--step3 .quote-summary__price {
-  margin: $space-md 0 0;
-  padding-top: $space-md;
-  border-top: 1px solid rgba(0, 0, 0, 0.06);
-  font-size: 1rem;
-  font-weight: 700;
-  color: $color-primary;
-}
-
-// Step 3: summary + form side-by-side, minimal spacing
-.quote-step__form-layout {
-  display: flex;
-  flex-direction: column;
-  gap: $space-md;
-  @media (min-width: $bp-md) {
-    display: grid;
-    grid-template-columns: 1fr 1.2fr;
-    gap: $space-lg;
-    align-items: start;
-  }
-}
-
-// Contact form (compact)
-.quote-form {
-  margin-top: $space-md;
-}
-
-.quote-form--step3 {
-  margin-top: 0;
-}
-
-.quote-form__grid {
-  display: grid;
-  gap: $space-md;
-  grid-template-columns: 1fr;
-  @media (min-width: $bp-md) {
-    grid-template-columns: 1fr 1fr;
-  }
-  margin-bottom: $space-md;
-}
-
-.quote-form__row--3 {
-  display: grid;
-  gap: $space-sm;
-  grid-template-columns: 1fr;
-  margin-bottom: $space-sm;
-  @media (min-width: $bp-md) {
-    grid-template-columns: 1fr 1fr 1fr;
-  }
-}
-
-.quote-form__field {
-  margin-bottom: $space-md;
-}
-
-.quote-form--step3 .quote-form__field {
-  margin-bottom: $space-sm;
-}
-
-.quote-form__field--msg {
-  margin-bottom: $space-sm;
-}
-
-.quote-form__label {
-  display: block;
-  font-size: 0.75rem;
-  font-weight: 600;
-  text-transform: uppercase;
-  letter-spacing: 0.04em;
-  color: $color-text-muted;
-  margin-bottom: $space-xs;
-}
-
-.quote-form__input,
-.quote-form__textarea {
-  width: 100%;
-  padding: $space-sm $space-md;
-  font-size: 0.9375rem;
-  font-family: inherit;
-  border: 1px solid rgba(0, 0, 0, 0.12);
-  border-radius: $radius-md;
-  background: $color-white;
-  color: $color-text;
-  transition: border-color 0.2s, box-shadow 0.2s;
-
-  &::placeholder {
-    color: $color-text-muted;
-    opacity: 0.8;
-  }
-
-  &:focus {
-    outline: none;
-    border-color: $color-primary;
-    box-shadow: 0 0 0 3px rgba($color-primary, 0.15);
-  }
-}
-
 .quote-form__textarea {
   resize: vertical;
-  min-height: 4rem;
-}
-
-.quote-form__textarea--sm {
-  min-height: 2.5rem;
-}
-
-.quote-form--step3 .quote-form__actions {
-  margin-top: $space-sm;
-  padding-top: $space-sm;
+  min-height: 5.5rem;
 }
 
 .quote-form__error {
-  display: block;
-  margin-top: 2px;
-  font-size: 0.8125rem;
-  color: #c53030;
+  font-size: 0.875rem;
+  color: #b3261e;
 }
 
-// Buttons (compact)
-.quote-btn {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  padding: $space-sm $space-lg;
-  font-size: 0.9375rem;
-  font-weight: 600;
-  border-radius: $radius-md;
-  border: 2px solid transparent;
-  cursor: pointer;
-  transition: background 0.2s, color 0.2s, border-color 0.2s;
-  background: $color-primary;
-  color: $color-white;
-
-  &:hover:not(:disabled) {
-    background: $color-primary-dark;
-  }
-
-  &:disabled {
-    opacity: 0.6;
-    cursor: not-allowed;
-  }
-
-  &:focus-visible {
-    outline: 2px solid $color-primary;
-    outline-offset: 2px;
-  }
-
-  &--outline {
-    background: transparent;
-    color: $color-primary;
-    border-color: $color-primary;
-    &:hover:not(:disabled) {
-      background: rgba($color-primary, 0.08);
-    }
-  }
+.quote-form__hint {
+  font-size: 0.875rem;
+  color: $color-text-muted;
 }

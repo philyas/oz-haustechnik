@@ -1,167 +1,188 @@
-<main class="quote-page">
-  <div class="quote-page__inner">
-    <div class="quote-steps">
-      <header class="quote-steps__header">
-        <h1 class="quote-steps__title">Angebot anfragen</h1>
-        <p class="quote-steps__lead">
-          Leistung wählen, Kostenschätzung erhalten, Anfrage per E-Mail senden.
+<main class="quote">
+  <div class="quote__inner">
+    <header class="quote__header">
+      <h1 class="quote__title">Angebot anfragen</h1>
+      <!-- Nur im ersten Schritt: spart auf dem Handy Platz für die Fragen -->
+      @if (step === 1) {
+        <p class="quote__lead">
+          In wenigen Schritten zur unverbindlichen Kostenschätzung. Ihre Anfrage schicken Sie
+          uns danach per E-Mail.
         </p>
-      </header>
+      }
+    </header>
 
-      @if (!pricelist) {
-        <p class="quote-page__loading">Preisliste wird geladen…</p>
-      } @else {
-        <div class="quote-steps__indicator" aria-hidden="true">
-          @for (label of stepIndicatorLabels; track label; let i = $index) {
-            <span
-              class="quote-steps__dot"
-              [class.quote-steps__dot--active]="currentStepIndex >= i"
-            >{{ label }}</span>
-            @if (i < stepIndicatorLabels.length - 1) {
-              <span
-                class="quote-steps__line"
-                [class.quote-steps__line--active]="currentStepIndex > i"
-              ></span>
-            }
-          }
-        </div>
+    @if (!pricelist) {
+      <p class="quote__loading">Preisliste wird geladen …</p>
+    } @else {
+      <!-- Fortschritt: drei Abschnitte statt technischer Nummern wie 2.1 / 2.2 -->
+      <ol class="quote-progress" aria-label="Fortschritt">
+        <li
+          class="quote-progress__stage"
+          [class.quote-progress__stage--done]="step > 1"
+          [class.quote-progress__stage--current]="step === 1"
+          [attr.aria-current]="step === 1 ? 'step' : null"
+        >Leistung</li>
+        <li
+          class="quote-progress__stage"
+          [class.quote-progress__stage--done]="step > 2"
+          [class.quote-progress__stage--current]="step === 2"
+          [attr.aria-current]="step === 2 ? 'step' : null"
+        >Details</li>
+        <li
+          class="quote-progress__stage"
+          [class.quote-progress__stage--current]="step === 3"
+          [attr.aria-current]="step === 3 ? 'step' : null"
+        >Kontakt</li>
+      </ol>
 
-        <!-- Step 1: Service auswählen -->
-        @if (step === 1) {
-          <section class="quote-step" aria-labelledby="step1-heading">
-            <div class="quote-step__header">
-              <h2 id="step1-heading" class="quote-step__question">Welche Leistung wünschen Sie?</h2>
-            </div>
-            <div class="quote-options">
-              @for (service of pricelist.services; track service.id) {
-                <button
-                  type="button"
-                  class="quote-option"
-                  (click)="selectService(service)"
-                >
+      <!-- Schritt 1: Leistung -->
+      @if (step === 1) {
+        <section class="quote-step" aria-labelledby="quote-q1">
+          <h2 id="quote-q1" class="quote-step__question" tabindex="-1">Welche Leistung brauchen Sie?</h2>
+          <div class="quote-options quote-options--services">
+            @for (service of pricelist.services; track service.id) {
+              <button type="button" class="quote-option" (click)="selectService(service)">
+                <span class="quote-option__text">
                   <span class="quote-option__title">{{ service.label }}</span>
                   <span class="quote-option__desc">{{ service.description }}</span>
+                </span>
+                <svg class="quote-option__chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6" /></svg>
+              </button>
+            }
+          </div>
+        </section>
+      }
+
+      <!-- Schritt 2: Details, eine Frage pro Bildschirm -->
+      @if (step === 2 && selectedService && currentParam) {
+        <section class="quote-step" [attr.aria-labelledby]="'quote-q-' + currentParam.id">
+          <p class="quote-step__context">
+            {{ selectedService.label }} – Frage {{ configSubStep + 1 }} von {{ detailsCount }}
+          </p>
+          <h2 [id]="'quote-q-' + currentParam.id" class="quote-step__question" tabindex="-1">
+            {{ currentParam.label }}
+          </h2>
+
+          @if (isSelectParam(currentParam)) {
+            <div class="quote-options">
+              @for (opt of currentParam.options; track opt.value) {
+                <button
+                  type="button"
+                  class="quote-option quote-option--choice"
+                  [class.quote-option--selected]="isOptionSelected(currentParam, opt.value)"
+                  [attr.aria-pressed]="isOptionSelected(currentParam, opt.value)"
+                  (click)="selectOption(currentParam, opt.value)"
+                >
+                  <span class="quote-option__radio" aria-hidden="true"></span>
+                  <span class="quote-option__title">{{ opt.label }}</span>
                 </button>
               }
             </div>
-          </section>
-        }
+          }
 
-        <!-- Step 2: Konfiguration – ein Parameter pro Unterschritt (2.1, 2.2, …), Kacheln statt Dropdowns -->
-        @if (step === 2 && selectedService && currentParam) {
-          <section class="quote-step" [attr.aria-labelledby]="'step2-' + currentParam.id + '-heading'">
-            <div class="quote-step__header">
-              <h2 [id]="'step2-' + currentParam.id + '-heading'" class="quote-step__question">
-                {{ currentParam.label }}?
-              </h2>
-              <p class="quote-step__sub">Schritt {{ '2.' + (configSubStep + 1) }} · {{ selectedService.label }}</p>
+          @if (isRangeParam(currentParam)) {
+            <div class="quote-range">
+              <output class="quote-range__value" [attr.for]="'param-' + currentParam.id">
+                {{ parameterValues[currentParam.id] }}{{ currentParam.unit ? ' ' + currentParam.unit : '' }}
+              </output>
+              <input
+                type="range"
+                [id]="'param-' + currentParam.id"
+                class="range-input"
+                [attr.aria-label]="currentParam.label"
+                [min]="currentParam.min"
+                [max]="currentParam.max"
+                [step]="currentParam.step"
+                [value]="parameterValues[currentParam.id]"
+                (input)="parameterValues[currentParam.id] = +$any($event.target).value"
+              />
+              <div class="quote-range__scale" aria-hidden="true">
+                <span>{{ currentParam.min }} {{ currentParam.unit }}</span>
+                <span>{{ currentParam.max }} {{ currentParam.unit }}</span>
+              </div>
             </div>
+          }
 
-            @if (isSelectParam(currentParam)) {
-              <div class="quote-options quote-options--param">
-                @for (opt of currentParam.options; track opt.value) {
-                  <button
-                    type="button"
-                    class="quote-option quote-option--param"
-                    [class.quote-option--selected]="isOptionSelected(currentParam, opt.value)"
-                    (click)="selectOption(currentParam, opt.value)"
-                  >
-                    <span class="quote-option__title">{{ opt.label }}</span>
-                  </button>
+          @if (selectedService.note && configSubStep === detailsCount - 1) {
+            <p class="quote-step__note">{{ selectedService.note }}</p>
+          }
+
+          <div class="quote-step__actions">
+            <button type="button" class="btn btn--outline" (click)="prevParam()">Zurück</button>
+            @if (isRangeParam(currentParam)) {
+              <button type="button" class="btn btn--primary" (click)="nextParam()">
+                {{ configSubStep < detailsCount - 1 ? 'Weiter' : 'Zur Kostenschätzung' }}
+              </button>
+            }
+          </div>
+        </section>
+      }
+
+      <!-- Schritt 3: Schätzung und Kontakt -->
+      @if (step === 3 && selectedService) {
+        <section class="quote-step" aria-labelledby="quote-q3">
+          <h2 id="quote-q3" class="quote-step__question" tabindex="-1">Ihre Kostenschätzung</h2>
+
+          <div class="quote-summary">
+            <p class="quote-summary__price">ca. {{ priceLabel }} €</p>
+            <p class="quote-summary__hint">Unverbindlicher Richtwert. Den genauen Preis nennen wir Ihnen im Angebot.</p>
+            <dl class="quote-summary__list">
+              @for (item of summaryItems; track item.label) {
+                <div class="quote-summary__row">
+                  <dt>{{ item.label }}</dt>
+                  <dd>{{ item.value }}</dd>
+                </div>
+              }
+            </dl>
+            @if (selectedService.note) {
+              <p class="quote-summary__note">{{ selectedService.note }}</p>
+            }
+          </div>
+
+          <form class="quote-form" [formGroup]="contactForm" (ngSubmit)="submitQuote()" novalidate>
+            <h3 class="quote-form__title">Ihre Kontaktdaten</h3>
+            <div class="quote-form__field">
+              <label for="contact-name" class="quote-form__label">Name</label>
+              <input id="contact-name" type="text" class="quote-form__input" formControlName="name" autocomplete="name" />
+              @if (contactForm.get('name')?.invalid && contactForm.get('name')?.touched) {
+                <span class="quote-form__error">Bitte geben Sie Ihren Namen an.</span>
+              }
+            </div>
+            <div class="quote-form__row">
+              <div class="quote-form__field">
+                <label for="contact-email" class="quote-form__label">E-Mail</label>
+                <input id="contact-email" type="email" class="quote-form__input" formControlName="email" autocomplete="email" inputmode="email" />
+                @if (contactForm.get('email')?.invalid && contactForm.get('email')?.touched) {
+                  <span class="quote-form__error">Bitte geben Sie eine gültige E-Mail-Adresse an.</span>
                 }
               </div>
-            }
-            @if (isRangeParam(currentParam)) {
-              <div class="quote-param">
-                <div class="quote-param__range-wrap">
-                  <input
-                    type="range"
-                    [id]="'param-' + currentParam.id"
-                    class="quote-param__range"
-                    [min]="currentParam.min"
-                    [max]="currentParam.max"
-                    [step]="currentParam.step"
-                    [value]="parameterValues[currentParam.id]"
-                    (input)="parameterValues[currentParam.id] = +$any($event.target).value"
-                  />
-                  <span class="quote-param__value">
-                    {{ parameterValues[currentParam.id] }}{{ currentParam.unit ? ' ' + currentParam.unit : '' }}
-                  </span>
-                </div>
+              <div class="quote-form__field">
+                <label for="contact-phone" class="quote-form__label">Telefon <span class="quote-form__optional">(optional)</span></label>
+                <input id="contact-phone" type="tel" class="quote-form__input" formControlName="phone" autocomplete="tel" inputmode="tel" />
               </div>
-            }
+            </div>
+            <div class="quote-form__field">
+              <label for="contact-message" class="quote-form__label">Nachricht <span class="quote-form__optional">(optional)</span></label>
+              <textarea
+                id="contact-message"
+                class="quote-form__input quote-form__textarea"
+                formControlName="message"
+                rows="3"
+                placeholder="z. B. Baujahr der Anlage, Wunschtermin"
+              ></textarea>
+            </div>
 
-            @if (selectedService.note && configSubStep === selectedService.parameters.length - 1) {
-              <p class="quote-step__note">{{ selectedService.note }}</p>
-            }
             <div class="quote-step__actions">
-              <button type="button" class="quote-btn quote-btn--outline" (click)="prevParam()">
-                Zurück
-              </button>
-              @if (isRangeParam(currentParam)) {
-                <button type="button" class="quote-btn" (click)="nextParam()">
-                  {{ configSubStep < selectedService.parameters.length - 1 ? 'Weiter' : 'Weiter zur Übersicht' }}
-                </button>
-              }
+              <button type="button" class="btn btn--outline" (click)="backToParams()">Zurück</button>
+              <button type="submit" class="btn btn--primary">E-Mail erstellen</button>
             </div>
-          </section>
-        }
-
-        <!-- Step 3: Zusammenfassung + Kontaktformular -->
-        @if (step === 3 && selectedService) {
-          <section class="quote-step quote-step--form" aria-labelledby="step3-heading">
-            <div class="quote-step__header">
-              <h2 id="step3-heading" class="quote-step__question">Kontakt & Absenden</h2>
-              <p class="quote-step__sub">Kontaktdaten eintragen, Anfrage senden.</p>
-            </div>
-
-            <div class="quote-step__form-layout">
-              <div class="quote-summary quote-summary--step3">
-                <h3 class="quote-summary__title">Ihre Auswahl</h3>
-                <ul class="quote-summary__list">
-                  @for (line of getSummaryLines(); track $index) {
-                    @if (line) {
-                      <li class="quote-summary__item">{{ line }}</li>
-                    }
-                  }
-                </ul>
-                <p class="quote-summary__price">Ca. {{ estimatedPrice }} € (unverbindlich)</p>
-              </div>
-
-              <form class="quote-form quote-form--step3" [formGroup]="contactForm" (ngSubmit)="submitQuote()">
-                <div class="quote-form__row quote-form__row--3">
-                  <div class="quote-form__field">
-                    <label for="contact-name" class="quote-form__label">Name *</label>
-                    <input id="contact-name" type="text" class="quote-form__input" formControlName="name" placeholder="Name" autocomplete="name" />
-                    @if (contactForm.get('name')?.invalid && contactForm.get('name')?.touched) {
-                      <span class="quote-form__error">Bitte angeben.</span>
-                    }
-                  </div>
-                  <div class="quote-form__field">
-                    <label for="contact-email" class="quote-form__label">E-Mail *</label>
-                    <input id="contact-email" type="email" class="quote-form__input" formControlName="email" placeholder="E-Mail" autocomplete="email" />
-                    @if (contactForm.get('email')?.invalid && contactForm.get('email')?.touched) {
-                      <span class="quote-form__error">Bitte angeben.</span>
-                    }
-                  </div>
-                  <div class="quote-form__field">
-                    <label for="contact-phone" class="quote-form__label">Telefon</label>
-                    <input id="contact-phone" type="tel" class="quote-form__input" formControlName="phone" placeholder="Optional" autocomplete="tel" />
-                  </div>
-                </div>
-                <div class="quote-form__field quote-form__field--msg">
-                  <label for="contact-message" class="quote-form__label">Nachricht</label>
-                  <textarea id="contact-message" class="quote-form__textarea quote-form__textarea--sm" formControlName="message" placeholder="Optional …" rows="2"></textarea>
-                </div>
-                <div class="quote-form__actions">
-                  <button type="button" class="quote-btn quote-btn--outline" (click)="backToParams()">Zurück</button>
-                  <button type="submit" class="quote-btn" [disabled]="contactForm.invalid">Anfrage senden</button>
-                </div>
-              </form>
-            </div>
-          </section>
-        }
+            <p class="quote-form__hint">
+              Ihr E-Mail-Programm öffnet sich mit Ihrer Auswahl und Ihren Kontaktdaten. Sie müssen
+              die Nachricht nur noch absenden.
+            </p>
+          </form>
+        </section>
       }
-    </div>
+    }
   </div>
 </main>
