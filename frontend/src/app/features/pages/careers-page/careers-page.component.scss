@@ -33,12 +33,14 @@
 .positions {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  align-items: start;
+  align-items: stretch;
   gap: $space-lg;
   margin: $space-xl 0;
 }
 
 article {
+  display: flex;
+  flex-direction: column;
   padding: clamp(1.4rem, 3vw, 2.4rem);
   background: white;
   border: 1px solid #d2e0eb;
@@ -57,8 +59,11 @@ details {
 }
 
 .apply {
-  display: inline-flex;
+  display: flex;
+  margin-top: auto;
   align-items: center;
+  justify-content: center;
+  text-align: center;
   gap: .75rem;
   padding: .75rem 1rem;
   background: $color-primary-dark;
@@ -73,6 +78,25 @@ details {
   h2 { font: 650 1.45rem $font-display; color: $color-footer-bg; }
   p { margin: .5rem 0 0; }
   a { color: $color-primary-dark; text-underline-offset: .15em; }
+}
+
+// Share the four content rows across both cards, including expanded details.
+@supports (grid-template-rows: subgrid) {
+  @media (min-width: $bp-md) {
+    .positions { row-gap: 0; }
+
+    article {
+      display: grid;
+      grid-row: span 4;
+      grid-template-rows: subgrid;
+      align-items: start;
+    }
+
+    .apply {
+      margin-top: 0;
+      align-self: stretch;
+    }
+  }
 }
 
 @media (max-width: 47.99rem) {
