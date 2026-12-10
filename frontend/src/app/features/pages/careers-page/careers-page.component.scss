@@ -6,95 +6,160 @@
   padding: 8rem $space-lg $space-3xl;
 }
 
+// ---------- Einstieg ----------
+// Desktop: Text links, Bild rechts. Handy: Bild liegt abgedunkelt hinter dem
+// Text und reicht bis an den Bildschirmrand – spart rund 140px Höhe.
 .intro {
+  position: relative;
   display: grid;
   grid-template-columns: 1.15fr 1fr;
-  background: $color-footer-bg;
-  color: white;
+  background: $color-ink;
+  color: $color-white;
   border-radius: $radius-lg;
   overflow: hidden;
+}
 
-  img { width: 100%; height: 100%; object-fit: cover; min-height: 0; }
+.intro__img {
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  object-fit: cover;
 }
 
 .intro__copy {
+  position: relative;
   padding: clamp(2rem, 4vw, 4rem);
   align-self: center;
-  h1 { font: 700 clamp(2.4rem, 5vw, 4rem)/1.02 $font-display; color: white; }
-  p:last-child { margin-top: 1.25rem; max-width: 37ch; font-size: 1.1rem; }
+  h1 {
+    font: 700 clamp(2.4rem, 5vw, 4rem) / 1.02 $font-display;
+    color: $color-white;
+  }
+  p:last-child {
+    margin-top: 1.25rem;
+    max-width: 37ch;
+    font-size: 1.1rem;
+  }
 }
 
+// ---------- Stellen ----------
+// Wie die Leistungen auf der Startseite: Linie oben statt Karte mit Rahmen.
 .positions {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  align-items: stretch;
-  gap: $space-lg;
-  margin: $space-xl 0;
+  gap: $space-lg $space-2xl;
+  margin: $space-2xl 0;
 }
 
 article {
   display: flex;
   flex-direction: column;
-  padding: clamp(1.4rem, 3vw, 2.4rem);
-  background: white;
-  border: 1px solid #d2e0eb;
-  border-top: 4px solid $color-primary-dark;
-  border-radius: $radius-md;
-  h2 { color: $color-footer-bg; font: 650 clamp(1.5rem, 2.8vw, 2.05rem)/1.14 $font-display; }
-  > p { margin: 1rem 0; }
+  padding-top: $space-lg;
+  border-top: 2px solid $color-ink;
+  h2 {
+    font: 600 clamp(1.5rem, 2.8vw, 2.05rem) / 1.14 $font-display;
+  }
+  > p {
+    margin: $space-md 0;
+    color: $color-text-muted;
+  }
 }
 
 details {
-  border-block: 1px solid #d2e0eb;
   margin-bottom: $space-lg;
-  summary { padding: .8rem 0; cursor: pointer; color: $color-primary-dark; font-weight: 650; }
-  h3 { font-size: 1rem; margin: .5rem 0 .25rem; }
-  p { margin-bottom: 1rem; }
+  summary {
+    padding: 0.5rem 0;
+    cursor: pointer;
+    color: $color-primary;
+    font-weight: 600;
+  }
+  h3 {
+    font-size: 1rem;
+    margin: $space-sm 0 0.25rem;
+  }
+  p {
+    margin-bottom: $space-sm;
+    color: $color-text-muted;
+  }
 }
 
 .apply {
-  display: flex;
   margin-top: auto;
-  align-items: center;
-  justify-content: center;
-  text-align: center;
-  gap: .75rem;
-  padding: .75rem 1rem;
-  background: $color-primary-dark;
-  color: white;
-  font-weight: 650;
-  text-decoration: none;
-  border-radius: $radius-sm;
-  &:hover { background: $color-footer-bg; }
 }
 
 .questions {
-  h2 { font: 650 1.45rem $font-display; color: $color-footer-bg; }
-  p { margin: .5rem 0 0; }
-  a { color: $color-primary-dark; text-underline-offset: .15em; }
+  padding-top: $space-lg;
+  border-top: 1px solid $color-line;
+  h2 {
+    font-size: 1.6rem;
+  }
+  p {
+    margin: $space-sm 0 0;
+  }
+  a {
+    color: $color-primary;
+    text-underline-offset: 0.15em;
+  }
 }
 
-// Share the four content rows across both cards, including expanded details.
+// Beide Stellen nebeneinander: Zeilen (Titel, Text, Details, Button) bündig
 @supports (grid-template-rows: subgrid) {
   @media (min-width: $bp-md) {
-    .positions { row-gap: 0; }
-
+    .positions {
+      row-gap: 0;
+    }
     article {
       display: grid;
       grid-row: span 4;
       grid-template-rows: subgrid;
       align-items: start;
     }
-
     .apply {
       margin-top: 0;
-      align-self: stretch;
+      justify-self: start;
     }
   }
 }
 
 @media (max-width: 47.99rem) {
-  .careers { padding: 6.5rem 1rem 3rem; }
-  .intro, .positions { grid-template-columns: 1fr; }
-  .intro img { height: clamp(8rem, 35vw, 13rem); object-position: 50% 55%; }
+  .careers {
+    padding: 84px 1.25rem $space-2xl;
+  }
+
+  .intro {
+    display: block;
+    margin: 0 -1.25rem;
+    border-radius: 0;
+  }
+
+  .intro__img {
+    position: absolute;
+    inset: 0;
+    object-position: 60% 50%;
+  }
+
+  // Dunkler Verlauf, damit der Text auf dem Foto lesbar bleibt
+  .intro::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(180deg, rgba($color-ink, 0.9) 0%, rgba($color-ink, 0.68) 100%);
+  }
+
+  .intro__copy {
+    z-index: 1;
+    padding: $space-xl 1.25rem;
+    h1 {
+      font-size: 2.4rem;
+    }
+    p:last-child {
+      margin-top: $space-md;
+      font-size: 1.0625rem;
+    }
+  }
+
+  .positions {
+    grid-template-columns: 1fr;
+    gap: $space-xl;
+    margin: $space-xl 0;
+  }
 }

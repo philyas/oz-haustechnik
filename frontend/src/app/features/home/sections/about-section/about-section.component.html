@@ -7,9 +7,16 @@
         eingetragen in die Handwerksrolle der Handwerkskammer Frankfurt-Rhein-Main.
         Ihr Ansprechpartner ist Inhaber {{ site.owner }}.
       </p>
-      <p class="about__text">
-        Was andere Kunden über uns schreiben, finden Sie in unserem Google-Profil.
-      </p>
+      <div class="about__rating">
+        <p class="about__rating-score">
+          <span class="about__rating-value">{{ site.googleRating }}</span>
+          <span class="about__stars" aria-hidden="true">★★★★★</span>
+        </p>
+        <p class="about__rating-text">
+          aus {{ site.googleReviewCount }} Bewertungen bei Google
+          <span class="about__rating-date">(Stand {{ site.googleRatingAsOf }})</span>
+        </p>
+      </div>
       <div class="about__links">
         <a [href]="site.googleMapsUrl" class="btn btn--on-dark" target="_blank" rel="noopener noreferrer">
           Bewertungen bei Google lesen
@@ -21,10 +28,10 @@
     <div class="about__area">
       <img
         class="about__img"
-        src="assets/photos/heizungsraum.jpg"
-        alt="Aufgeräumter Heizungsraum mit Wärmepumpe, Pufferspeicher und gedämmten Kupferrohren"
-        width="640"
-        height="480"
+        src="assets/photos/projekte/heizungsanlage-keller.jpg"
+        alt="Von OZ Haustechnik eingebaute Heizungsanlage in einem Keller"
+        width="750"
+        height="1000"
         loading="lazy"
       />
       <h3 class="about__area-title">Hier sind wir im Einsatz</h3>

@@ -31,6 +31,7 @@
 .hero--animate .hero__title,
 .hero--animate .hero__lead,
 .hero--animate .hero__actions,
+.hero--animate .hero__rating,
 .hero--animate .hero__emergency {
   opacity: 0;
   transform: translateY(18px);
@@ -40,4 +41,5 @@
 .hero--animate .hero__title { animation-delay: 0.05s; }
 .hero--animate .hero__lead { animation-delay: 0.18s; }
 .hero--animate .hero__actions { animation-delay: 0.3s; }
-.hero--animate .hero__emergency { animation-delay: 0.42s; }
+.hero--animate .hero__rating { animation-delay: 0.38s; }
+.hero--animate .hero__emergency { animation-delay: 0.46s; }

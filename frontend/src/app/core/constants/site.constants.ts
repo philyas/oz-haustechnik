@@ -28,6 +28,12 @@ export const SITE = {
   lat: 49.6723359,
   lng: 9.0107472,
   googlePlaceId: 'ChIJ679SM4yht0kRxmjFrtSAGMI',
+  /** Google-Bewertung – Stand Dezember 2026, bei Gelegenheit von Hand aktualisieren */
+  googleRating: '5,0',
+  googleReviewCount: 37,
+  googleRatingAsOf: 'Dezember 2026',
+  instagramUrl: 'https://www.instagram.com/oz_haustechnik/',
+  instagramHandle: '@oz_haustechnik',
   googleMapsUrl:
     'https://www.google.com/maps/place/?q=place_id:ChIJ679SM4yht0kRxmjFrtSAGMI',
 } as const;

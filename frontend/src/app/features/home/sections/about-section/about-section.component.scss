@@ -31,6 +31,40 @@
   max-width: 36rem;
 }
 
+.about__rating {
+  margin-top: $space-xl;
+}
+
+.about__rating-score {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin: 0;
+}
+
+.about__rating-value {
+  font-family: $font-display;
+  font-size: 3rem;
+  font-weight: 700;
+  line-height: 1;
+  color: $color-white;
+}
+
+.about__stars {
+  font-size: 1.5rem;
+  letter-spacing: 0.1em;
+  color: #f5b82e;
+}
+
+.about__rating-text {
+  margin-top: 0.25rem;
+}
+
+.about__rating-date {
+  font-size: 0.875rem;
+  opacity: 0.8;
+}
+
 .about__links {
   display: flex;
   flex-wrap: wrap;
@@ -53,6 +87,7 @@
   width: 100%;
   aspect-ratio: 4 / 3;
   object-fit: cover;
+  object-position: 50% 62%;
   border-radius: $radius-lg;
   margin-bottom: $space-xl;
 }

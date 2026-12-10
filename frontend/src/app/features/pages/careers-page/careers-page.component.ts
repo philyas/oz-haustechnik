@@ -1,9 +1,11 @@
 import { Component } from '@angular/core';
 import { SITE } from '@app/core/constants/site.constants';
+import { InstagramIconComponent } from '@app/shared/instagram-icon.component';
 
 @Component({
   selector: 'app-careers-page',
   standalone: true,
+  imports: [InstagramIconComponent],
   templateUrl: './careers-page.component.html',
   styleUrl: './careers-page.component.scss',
 })

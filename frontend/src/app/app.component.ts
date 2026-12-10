@@ -16,8 +16,11 @@ import { HeaderComponent } from './layout/header/header.component';
 export class AppComponent implements OnInit {
   readonly site = SITE;
   readonly routes = ROUTES;
-  /** Auf der Angebotsseite stört die Schnellkontakt-Leiste den Rechner */
-  readonly showCallbar = signal(true);
+  /**
+   * Schnellkontakt-Leiste (nur Handy): auf der Angebotsseite ausgeblendet,
+   * auf der Karriereseite mit „Jetzt bewerben“ statt „Angebot anfragen“.
+   */
+  readonly callbarMode = signal<'default' | 'careers' | 'none'>('default');
 
   constructor(
     private router: Router,
@@ -41,13 +44,24 @@ export class AppComponent implements OnInit {
       .pipe(
         filter((e): e is NavigationEnd => e instanceof NavigationEnd),
         map((e) => {
-          this.showCallbar.set(!e.urlAfterRedirects.startsWith('/' + ROUTES.angebot));
+          this.callbarMode.set(this.callbarModeFor(e.urlAfterRedirects));
           return this.getSeoFromRoute();
         })
       )
       .subscribe(setSeo);
 
     setSeo(this.getSeoFromRoute());
+  }
+
+  /** Springt zu den offenen Stellen (funktioniert auch bei wiederholtem Tippen) */
+  scrollToPositions(): void {
+    document.getElementById('stellen')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+
+  private callbarModeFor(url: string): 'default' | 'careers' | 'none' {
+    if (url.startsWith('/' + ROUTES.angebot)) return 'none';
+    if (url.startsWith('/' + ROUTES.careers)) return 'careers';
+    return 'default';
   }
 
   private getSeoFromRoute(): { title: string; description: string } | null {

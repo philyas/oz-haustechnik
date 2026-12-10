@@ -27,16 +27,16 @@ export class ServicesSectionComponent {
       title: 'Wartung',
       description:
         'Eine regelmäßige Wartung hält Heizung und Warmwasser zuverlässig und sparsam. Wir reinigen die Anlage, prüfen die Sicherheitseinrichtungen und stellen sie richtig ein.',
-      image: 'assets/photos/wartung.jpg',
-      imageAlt: 'Wartung einer geöffneten Gas-Brennwerttherme mit einem Abgasmessgerät',
+      image: 'assets/photos/projekte/gastherme.jpg',
+      imageAlt: 'Neu montierte Gastherme an einer gefliesten Wand',
     },
     {
       id: 'modernisierung',
       title: 'Heizungstausch und neue Anlagen',
       description:
         'Wärmepumpe, Gas- oder Ölheizung, Warmwasserbereiter: Wir planen die passende Technik für Ihr Haus, bauen sie ein und nehmen sie in Betrieb.',
-      image: 'assets/photos/waermepumpe.jpg',
-      imageAlt: 'Außengerät einer Wärmepumpe neben einem Einfamilienhaus im Odenwald',
+      image: 'assets/photos/projekte/heizung-wandgeraet.jpg',
+      imageAlt: 'Neue wandhängende Heizung mit Heizkreisverteilern und Warmwasserspeicher',
     },
     {
       id: 'beratung',

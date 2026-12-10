@@ -1,0 +1,80 @@
+@use 'styles/variables' as *;
+
+.projects {
+  padding: 0 $space-lg $space-3xl;
+  @media (min-width: $bp-md) {
+    padding: 0 $space-xl $space-4xl;
+  }
+}
+
+.projects__inner {
+  max-width: $container-max;
+  margin: 0 auto;
+}
+
+.projects__header {
+  margin-bottom: $space-lg;
+}
+
+.projects__title {
+  margin-bottom: $space-sm;
+  font-size: clamp(2rem, 4vw, 2.75rem);
+}
+
+.projects__text {
+  color: $color-text-muted;
+}
+
+// Handy: 2 Spalten, erstes Foto über die volle Breite.
+// Desktop: 3 Spalten, erstes Foto doppelt breit.
+.projects__grid {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: $space-lg $space-md;
+  @media (min-width: $bp-md) {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: $space-xl $space-lg;
+  }
+}
+
+.project--wide {
+  grid-column: 1 / -1;
+  @media (min-width: $bp-md) {
+    grid-column: span 2;
+  }
+}
+
+.project__img {
+  width: 100%;
+  height: 13rem;
+  object-fit: cover;
+  border-radius: $radius-lg;
+  background: $color-bg-alt;
+  @media (min-width: $bp-md) {
+    height: 20rem;
+  }
+}
+
+.project--wide .project__img {
+  height: 15rem;
+  @media (min-width: $bp-md) {
+    height: 20rem;
+  }
+}
+
+.project__caption {
+  margin-top: $space-sm;
+  font-size: 0.9375rem;
+  line-height: 1.4;
+  color: $color-text-muted;
+}
+
+.projects__more {
+  margin-top: $space-xl;
+  font-weight: 600;
+  color: $color-primary;
+  text-underline-offset: 0.2em;
+}

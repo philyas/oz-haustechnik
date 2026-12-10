@@ -81,6 +81,25 @@
   }
 }
 
+.hero__rating {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: $space-lg;
+  font-weight: 600;
+  color: $color-white;
+  text-decoration: none;
+  &:hover {
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+  }
+}
+
+.hero__stars {
+  letter-spacing: 0.08em;
+  color: #f5b82e;
+}
+
 .hero__emergency {
   max-width: 34rem;
   padding-left: $space-md;

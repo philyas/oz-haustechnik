@@ -4,10 +4,10 @@
       <h1>Jobs &amp; Ausbildung</h1>
       <p>Bei OZ Haustechnik in Michelstadt arbeitest du an Heizungen, Bädern und Wärmepumpen – vom ersten Handgriff bis zur fertigen Anlage.</p>
     </div>
-    <img src="assets/photos/ausbildung.jpg" alt="Ein Auszubildender verpresst ein Kupferrohr an einer Vorwandinstallation im Rohbau" width="1000" height="753" />
+    <img class="intro__img" src="assets/photos/ausbildung.jpg" alt="Ein Auszubildender verpresst ein Kupferrohr an einer Vorwandinstallation im Rohbau" width="1000" height="753" />
   </header>
 
-  <div class="positions">
+  <div id="stellen" class="positions">
     @for (position of positions; track position.title) {
       <article>
         <h2>{{ position.title }}</h2>
@@ -19,7 +19,7 @@
           <h3>Das bieten wir dir</h3>
           <p>{{ position.benefits }}</p>
         </details>
-        <a class="apply" [href]="position.emailLink">{{ position.action }}</a>
+        <a class="btn btn--primary apply" [href]="position.emailLink">{{ position.action }}</a>
       </article>
     }
   </div>
@@ -27,5 +27,7 @@
     <h2>Fragen zur Bewerbung?</h2>
     <p>Ruf uns an unter <a [href]="site.phoneLink">{{ site.phone }}</a>
       oder schreib an <a [href]="'mailto:' + site.email">{{ site.email }}</a>.</p>
+    <p>Wie es bei uns auf der Baustelle aussieht, zeigen wir auf Instagram:
+      <a class="instagram-link" [href]="site.instagramUrl" target="_blank" rel="noopener noreferrer"><app-instagram-icon />{{ site.instagramHandle }}<span class="visually-hidden"> auf Instagram</span></a></p>
   </section>
 </main>

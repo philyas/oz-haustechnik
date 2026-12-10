@@ -1,0 +1,29 @@
+<section class="projects" aria-labelledby="projects-heading">
+  <div class="projects__inner">
+    <div class="projects__header">
+      <h2 id="projects-heading" class="projects__title">Aus unserer Arbeit</h2>
+      <p class="projects__text">Anlagen und Bäder, die wir eingebaut haben.</p>
+    </div>
+
+    <ul class="projects__grid">
+      @for (photo of photos; track photo.src; let first = $first) {
+        <li class="project" [class.project--wide]="first">
+          <img
+            class="project__img"
+            [src]="photo.src"
+            [alt]="photo.alt"
+            [width]="photo.width"
+            [height]="photo.height"
+            [style.object-position]="photo.position ?? null"
+            loading="lazy"
+          />
+          <p class="project__caption">{{ photo.caption }}</p>
+        </li>
+      }
+    </ul>
+
+    <a class="instagram-link projects__more" [href]="site.instagramUrl" target="_blank" rel="noopener noreferrer">
+      <app-instagram-icon />Mehr Fotos auf Instagram<span class="visually-hidden"> ({{ site.instagramHandle }})</span>
+    </a>
+  </div>
+</section>

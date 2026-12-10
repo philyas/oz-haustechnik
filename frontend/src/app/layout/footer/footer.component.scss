@@ -36,6 +36,17 @@
   max-width: 20rem;
 }
 
+.footer__social {
+  margin-top: $space-md;
+  font-weight: 600;
+  color: $color-white;
+  text-decoration: none;
+  &:hover {
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+  }
+}
+
 .footer__heading {
   margin-bottom: $space-md;
   font-family: $font-sans;

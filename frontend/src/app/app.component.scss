@@ -29,6 +29,11 @@
 
 .callbar__link {
   display: flex;
+  width: 100%;
+  border: 0;
+  background: transparent;
+  font: inherit;
+  cursor: pointer;
   align-items: center;
   justify-content: center;
   gap: 0.5rem;
