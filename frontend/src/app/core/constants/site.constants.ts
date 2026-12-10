@@ -33,6 +33,7 @@ export const SITE = {
 export const ROUTES = {
   home: '',
   about: 'ueber-uns',
+  careers: 'karriere',
   contact: 'kontakt',
   angebot: 'angebot',
   imprint: 'impressum',

@@ -12,6 +12,10 @@ export const routeSeo = {
     description:
       'Lernen Sie OZ Haustechnik kennen: Ihr zuverlässiger Partner für Heizung und Sanitär in Michelstadt und Umgebung.',
   },
+  careers: {
+    title: 'Jobs & Ausbildung im SHK-Handwerk | OZ Haustechnik Michelstadt',
+    description: 'Ausbildung oder Einstieg als SHK-Fachkraft bei OZ Haustechnik in Michelstadt. Entdecke die Stellen und bewirb dich per E-Mail.',
+  },
   contact: {
     title: 'Kontakt | OZ Haustechnik – Heizung & Sanitär',
     description:
@@ -45,6 +49,14 @@ export const routes: Routes = [
     loadComponent: () =>
       import('./features/pages/about-page/about-page.component').then(
         (m) => m.AboutPageComponent
+      ),
+  },
+  {
+    path: 'karriere',
+    data: { seo: routeSeo.careers },
+    loadComponent: () =>
+      import('./features/pages/careers-page/careers-page.component').then(
+        (m) => m.CareersPageComponent
       ),
   },
   {

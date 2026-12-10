@@ -18,6 +18,7 @@ export class HeaderComponent {
     { path: ROUTES.home, label: 'Start' },
     { path: ROUTES.about, label: 'Über uns' },
     { path: ROUTES.angebot, label: 'Angebot' },
+    { path: ROUTES.careers, label: 'Jobs & Ausbildung' },
     { path: ROUTES.contact, label: 'Kontakt' },
   ] as const;
 
