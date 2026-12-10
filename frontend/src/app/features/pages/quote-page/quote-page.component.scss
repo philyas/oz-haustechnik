@@ -118,6 +118,15 @@
   }
 }
 
+// Letzter Schritt: mobil untereinander, am Desktop „Zurück“ links daneben
+.quote-step__actions--submit {
+  flex-direction: column;
+  @media (min-width: $bp-sm) {
+    flex-direction: row-reverse;
+    justify-content: flex-end;
+  }
+}
+
 // ---------- Antwort-Kacheln ----------
 .quote-options {
   display: grid;

@@ -172,9 +172,10 @@
               ></textarea>
             </div>
 
-            <div class="quote-step__actions">
+            <!-- Senden zuerst: auf dem Handy oben in voller Breite, am Desktop rechts von „Zurück“ -->
+            <div class="quote-step__actions quote-step__actions--submit">
+              <button type="submit" class="btn btn--primary">Anfrage per E-Mail senden</button>
               <button type="button" class="btn btn--outline" (click)="backToParams()">Zurück</button>
-              <button type="submit" class="btn btn--primary">E-Mail erstellen</button>
             </div>
             <p class="quote-form__hint">
               Ihr E-Mail-Programm öffnet sich mit Ihrer Auswahl und Ihren Kontaktdaten. Sie müssen
