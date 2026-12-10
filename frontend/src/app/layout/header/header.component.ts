@@ -13,6 +13,7 @@ import { SITE, ROUTES } from '@app/core/constants/site.constants';
 export class HeaderComponent {
   readonly site = SITE;
   readonly navLinks = [
+    { path: ROUTES.home, label: 'Start' },
     { path: ROUTES.about, label: 'Über uns' },
     { path: ROUTES.angebot, label: 'Angebot' },
     { path: ROUTES.careers, label: 'Jobs & Ausbildung' },

@@ -15,8 +15,9 @@
         @for (link of navLinks; track link.path) {
           <li>
             <a
-              [routerLink]="['/', link.path]"
+              [routerLink]="'/' + link.path"
               routerLinkActive="header__link--active"
+              [routerLinkActiveOptions]="{ exact: link.path === '' }"
               class="header__link"
               (click)="closeMenu()"
             >
