@@ -1,13 +1,13 @@
-<section class="hero hero--animate" [class.hero--video-ready]="videoReady" aria-labelledby="hero-heading">
+<section class="hero hero--animate" aria-labelledby="hero-heading">
   <video
     #heroVideo
     class="hero__video"
-    [src]="heroVideoUrl"
-    autoplay
+    poster="assets/oz-video-poster.jpg"
     muted
     loop
     playsinline
-    preload="auto"
+    preload="none"
+    (canplay)="tryPlay()"
     aria-hidden="true"
   ></video>
   <span class="hero__shade" aria-hidden="true"></span>

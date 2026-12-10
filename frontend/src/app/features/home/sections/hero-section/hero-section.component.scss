@@ -28,12 +28,6 @@
   height: 100%;
   object-fit: cover;
   object-position: 70% center;
-  opacity: 0;
-  transition: opacity 0.8s ease-out;
-}
-
-.hero--video-ready .hero__video {
-  opacity: 1;
 }
 
 // Links dunkel für den Text, rechts bleibt das Video sichtbar
