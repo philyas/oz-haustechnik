@@ -1,17 +1,55 @@
+@use 'styles/variables' as *;
+
 .app {
   min-height: 100vh;
   display: flex;
   flex-direction: column;
-  opacity: 0;
-  visibility: hidden;
-  transition: opacity 0.4s ease-out, visibility 0.4s ease-out;
-}
-
-.app.app--visible {
-  opacity: 1;
-  visibility: visible;
 }
 
 .app__main {
   flex: 1;
+}
+
+// Schnellkontakt-Leiste: nur auf kleinen Bildschirmen, immer erreichbar
+.callbar {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 90;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  background: $color-white;
+  border-top: 1px solid $color-line;
+  padding-bottom: env(safe-area-inset-bottom);
+  @media (min-width: $bp-md) {
+    display: none;
+  }
+}
+
+.callbar__link {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: 3.5rem;
+  font-weight: 600;
+  color: $color-ink;
+  text-decoration: none;
+}
+
+.callbar__link--call {
+  background: $color-primary;
+  color: $color-white;
+}
+
+.callbar__icon {
+  width: 1.15rem;
+  height: 1.15rem;
+}
+
+.app:has(+ .callbar) {
+  @media (max-width: ($bp-md - 1px)) {
+    padding-bottom: calc(3.5rem + env(safe-area-inset-bottom));
+  }
 }

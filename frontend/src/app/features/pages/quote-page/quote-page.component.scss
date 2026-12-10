@@ -69,8 +69,8 @@
 // Steps container (title + lead inside) – scrollbar wenn nötig, v. a. mobil/tablet
 .quote-steps {
   background: $color-white;
+  border: 1px solid $color-line;
   border-radius: $radius-lg;
-  box-shadow: 0 4px 24px rgba(0, 0, 0, 0.06);
   padding: $space-lg;
   max-height: calc(100vh - 80px - #{$space-lg} * 2);
   overflow-y: auto;
@@ -255,12 +255,11 @@ $quote-tile-radius: 8px;
   height: 100%;
   text-align: left;
   padding: $space-lg $space-xl;
-  background: linear-gradient(145deg, #f8fafc 0%, #f0f5fa 100%);
-  border: 1px solid rgba($color-primary, 0.12);
+  background: $color-white;
+  border: 1px solid $color-line;
   border-radius: $quote-tile-radius;
   cursor: pointer;
-  box-shadow: 0 2px 8px rgba($color-primary, 0.06);
-  transition: border-color 0.2s ease, box-shadow 0.25s ease, transform 0.2s ease, background 0.2s ease;
+  transition: border-color 0.15s ease, background 0.15s ease;
   animation: quoteOptionFadeIn 0.4s ease-out backwards;
 
   @for $i from 0 through 11 {
@@ -270,15 +269,8 @@ $quote-tile-radius: 8px;
   }
 
   &:hover {
-    background: linear-gradient(145deg, #ffffff 0%, #f5faff 100%);
-    border-color: rgba($color-primary, 0.3);
-    box-shadow: 0 8px 24px rgba($color-primary, 0.12), 0 2px 8px rgba(0, 0, 0, 0.04);
-    transform: translateY(-2px);
-  }
-
-  &:active {
-    transform: translateY(0);
-    box-shadow: 0 2px 8px rgba($color-primary, 0.08);
+    background: $color-bg;
+    border-color: $color-primary;
   }
 
   &:focus-visible {
@@ -331,30 +323,19 @@ $quote-tile-radius: 8px;
   padding: $space-lg $space-xl;
   min-height: 8rem;
   height: 100%;
-  background: linear-gradient(145deg, #f6fafd 0%, #eef4fa 100%);
-  border: 1px solid rgba($color-primary, 0.14);
+  background: $color-white;
+  border: 1px solid $color-line;
   border-radius: $quote-tile-radius;
-  box-shadow: 0 2px 8px rgba($color-primary, 0.07);
 
   .quote-option__title {
     font-size: 1rem;
     -webkit-line-clamp: 2;
   }
 
-  &:hover {
-    background: linear-gradient(145deg, #ffffff 0%, #f2f8ff 100%);
-  }
-
   &.quote-option--selected {
     border-color: $color-primary;
-    background: linear-gradient(135deg, rgba($color-primary, 0.1) 0%, rgba($color-primary, 0.04) 100%);
-    box-shadow: 0 4px 16px rgba($color-primary, 0.15), inset 0 1px 0 rgba(255, 255, 255, 0.7);
-  }
-
-  &:hover.quote-option--selected {
-    border-color: $color-primary-dark;
-    background: linear-gradient(135deg, rgba($color-primary, 0.14) 0%, rgba($color-primary, 0.06) 100%);
-    box-shadow: 0 8px 24px rgba($color-primary, 0.18), inset 0 1px 0 rgba(255, 255, 255, 0.8);
+    background: rgba($color-primary, 0.07);
+    box-shadow: inset 0 0 0 1px $color-primary;
   }
 }
 

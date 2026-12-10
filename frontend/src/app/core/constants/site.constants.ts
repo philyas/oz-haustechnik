@@ -7,7 +7,7 @@ export const SITE_BASE_URL = 'https://www.oz-haustechnik.de';
 export const SITE = {
   name: 'OZ Haustechnik',
   baseUrl: SITE_BASE_URL,
-  tagline: 'Ihr Partner für kompetente und zuverlässige Heizungs- und Sanitärarbeiten',
+  tagline: 'Meisterbetrieb für Heizung, Sanitär und Klima in Michelstadt',
   /** Logo-Tagline: Sanitär • Heizung • Klima • Kundendienst • Regenerative Energie */
   servicesTagline: 'Sanitär • Heizung • Klima • Kundendienst • Regenerative Energie',
   logoPath: 'assets/logo.png',
@@ -20,9 +20,11 @@ export const SITE = {
   country: 'Deutschland',
   vatId: 'DE332144095',
   phone: '0151 11519151',
+  /** Für tel:-Links (ohne Leerzeichen, international) */
+  phoneLink: 'tel:+4915111519151',
   email: 'info@oz-haustechnik.de',
-  hours: 'Mo – Sa: 08:00 - 22:00 Uhr',
-  emergency: '24/7 Notfallreparaturen',
+  hours: 'Mo–Sa 8–22 Uhr',
+  emergency: 'Im Notfall rund um die Uhr erreichbar',
   lat: 49.6723359,
   lng: 9.0107472,
   googlePlaceId: 'ChIJ679SM4yht0kRxmjFrtSAGMI',

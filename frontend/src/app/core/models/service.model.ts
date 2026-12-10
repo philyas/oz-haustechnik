@@ -2,6 +2,6 @@ export interface ServiceItem {
   id: string;
   title: string;
   description: string;
-  icon: string;
-  imageUrl?: string;
+  image: string;
+  imageAlt: string;
 }

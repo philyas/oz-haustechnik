@@ -20,14 +20,8 @@
 .intro__copy {
   padding: clamp(2rem, 4vw, 4rem);
   align-self: center;
-  h1 { font: 700 clamp(2.4rem, 5vw, 4rem)/1.02 $font-display; letter-spacing: -.035em; }
+  h1 { font: 700 clamp(2.4rem, 5vw, 4rem)/1.02 $font-display; color: white; }
   p:last-child { margin-top: 1.25rem; max-width: 37ch; font-size: 1.1rem; }
-}
-
-.location {
-  margin-bottom: .85rem;
-  color: #b7e5ff;
-  font-weight: 600;
 }
 
 .positions {

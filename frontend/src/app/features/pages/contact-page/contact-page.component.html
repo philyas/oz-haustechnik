@@ -1,21 +1,24 @@
 <main class="page">
-  <div class="page__inner" appAnimateOnScroll>
+  <div class="page__inner">
     <h1 class="page__title">Kontakt</h1>
-    <p class="page__lead">
-      Haben Sie Fragen oder möchten Sie ein Angebot? Wir freuen uns auf Ihre
-      Nachricht.
+    <p class="page__lead">Am schnellsten erreichen Sie uns per Telefon.</p>
+
+    <a [href]="site.phoneLink" class="contact-phone">{{ site.phone }}</a>
+    <p>
+      {{ site.hours }}<br />
+      <strong class="contact-emergency">{{ site.emergency }}</strong>
     </p>
-    <div class="contact-info">
-      <p><strong>OZ Haustechnik</strong><br />{{ site.address }}</p>
-      <p>
-        <a [href]="'tel:' + site.phone">{{ site.phone }}</a><br />
-        <a [href]="'mailto:' + site.email">{{ site.email }}</a>
-      </p>
-      <p>{{ site.hours }}</p>
-    </div>
+
+    <dl class="contact-facts">
+      <dt>E-Mail</dt>
+      <dd><a [href]="'mailto:' + site.email">{{ site.email }}</a></dd>
+      <dt>Adresse</dt>
+      <dd>{{ site.legalName }}<br />{{ site.street }}<br />{{ site.city }}</dd>
+    </dl>
+
     <p class="contact-note">
-      Sie können uns auch direkt per E-Mail schreiben oder anrufen. Für
-      Notfallreparaturen sind wir 24/7 erreichbar.
+      Für eine Kostenschätzung nutzen Sie gern unseren
+      <a [routerLink]="['/', routes.angebot]">Angebotsrechner</a>.
     </p>
   </div>
 </main>

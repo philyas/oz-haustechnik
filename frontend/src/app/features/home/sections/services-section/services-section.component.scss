@@ -1,167 +1,107 @@
 @use 'styles/variables' as *;
 
 .services {
-  padding: $space-3xl 0;
-  background: $color-bg;
+  padding: $space-3xl $space-lg;
+  @media (min-width: $bp-md) {
+    padding: $space-4xl $space-xl;
+  }
 }
 
 .services__inner {
   max-width: $container-max;
   margin: 0 auto;
-  padding: 0 $space-lg;
+  display: grid;
+  gap: $space-xl;
+  @media (min-width: $bp-lg) {
+    grid-template-columns: 5fr 7fr;
+    grid-template-rows: auto 1fr;
+    gap: $space-xl $space-4xl;
+    align-items: start;
+  }
 }
 
-.services__header {
-  text-align: center;
-  margin-bottom: $space-2xl;
-  max-width: 40rem;
-  margin-left: auto;
-  margin-right: auto;
+// Desktop: Einleitung und Kostenrechner links, Leistungen rechts.
+// Mobil: erst die Leistungen, dann der Hinweis auf den Rechner.
+.services__intro {
+  @media (min-width: $bp-lg) {
+    grid-column: 1;
+    grid-row: 1;
+  }
+}
+
+.services__list {
+  @media (min-width: $bp-lg) {
+    grid-column: 2;
+    grid-row: 1 / span 2;
+  }
 }
 
 .services__title {
-  margin: 0 0 $space-md;
-  font-family: $font-display;
-  font-size: clamp(1.75rem, 4vw, 2.25rem);
-  font-weight: 700;
-  color: $color-text;
-  letter-spacing: -0.02em;
+  margin-bottom: $space-md;
+  font-size: clamp(2rem, 4vw, 2.75rem);
 }
 
-.services__subtitle {
-  margin: 0;
-  font-size: 1.0625rem;
-  line-height: 1.6;
+.services__text {
+  max-width: 30rem;
   color: $color-text-muted;
 }
 
-.services__grid {
+.services__estimate {
+  padding: $space-lg;
+  @media (min-width: $bp-lg) {
+    grid-column: 1;
+    grid-row: 2;
+  }
+  background: $color-bg-alt;
+  border-radius: $radius-lg;
+
+  p {
+    max-width: 30rem;
+    margin-bottom: $space-md;
+  }
+}
+
+.services__list {
   list-style: none;
   margin: 0;
   padding: 0;
+  border-top: 2px solid $color-ink;
+}
+
+.service {
   display: grid;
-  gap: $space-xl;
-  grid-template-columns: 1fr;
+  gap: $space-md;
+  padding: $space-lg 0;
+  border-bottom: 1px solid $color-line;
   @media (min-width: $bp-md) {
-    grid-template-columns: repeat(2, 1fr);
-  }
-  @media (min-width: $bp-lg) {
-    grid-template-columns: repeat(4, 1fr);
-  }
-}
-
-.service-card {
-  background: $color-white;
-  border-radius: $radius-lg;
-  overflow: hidden;
-  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.06);
-  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s ease;
-  &:hover {
-    transform: translateY(-6px);
-    box-shadow: 0 16px 40px rgba(0, 0, 0, 0.12);
+    grid-template-columns: 13rem 1fr;
+    gap: $space-xl;
+    align-items: start;
+    padding: $space-xl 0;
   }
 }
 
-.service-card__image-wrap {
-  position: relative;
-  aspect-ratio: 400 / 260;
-  overflow: hidden;
-}
-
-.service-card__img {
+.service__img {
   width: 100%;
-  height: 100%;
+  aspect-ratio: 3 / 2;
   object-fit: cover;
-  transition: transform 0.4s ease;
-  .service-card:hover & {
-    transform: scale(1.05);
-  }
-}
-
-.service-card__icon {
-  position: absolute;
-  bottom: $space-md;
-  right: $space-md;
-  width: 48px;
-  height: 48px;
-  background: rgba(255, 255, 255, 0.18);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
-  border: 1px solid rgba(255, 255, 255, 0.35);
-  border-radius: $radius-md;
-  box-shadow:
-    0 4px 24px rgba(0, 0, 0, 0.08),
-    inset 0 1px 0 rgba(255, 255, 255, 0.4);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  color: $color-white;
-}
-
-.service-card__svg {
-  width: 24px;
-  height: 24px;
-  flex-shrink: 0;
-  filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.2));
-}
-
-.service-card__body {
-  padding: $space-lg;
-}
-
-.service-card__title {
-  margin: 0 0 $space-sm;
-  font-size: 1.125rem;
-  font-weight: 700;
-  color: $color-text;
-}
-
-.service-card__desc {
-  margin: 0;
-  font-size: 0.9375rem;
-  line-height: 1.55;
-  color: $color-text-muted;
-}
-
-.services__cta {
-  margin-top: $space-2xl;
-  padding: $space-xl $space-lg;
-  text-align: center;
-  background: $color-white;
   border-radius: $radius-lg;
-  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.06);
-}
-
-.services__cta-question {
-  margin: 0 0 $space-sm;
-  font-size: 1.125rem;
-  font-weight: 600;
-  color: $color-text;
-  line-height: 1.45;
-}
-
-.services__cta-hint {
-  margin: 0 0 $space-lg;
-  font-size: 0.9375rem;
-  line-height: 1.5;
-  color: $color-text-muted;
-}
-
-.services__cta-btn {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  padding: $space-md $space-xl;
-  font-size: 1rem;
-  font-weight: 600;
-  color: $color-white;
-  background: $color-primary;
-  border-radius: $radius-md;
-  text-decoration: none;
-  transition: background 0.25s ease, transform 0.2s ease, box-shadow 0.25s ease;
-  &:hover {
-    background: $color-primary-dark;
-    transform: translateY(-2px);
-    box-shadow: 0 8px 24px rgba($color-primary, 0.35);
+  background: $color-bg-alt;
+  @media (min-width: $bp-md) {
+    aspect-ratio: 4 / 3;
   }
+}
+
+.service__title {
+  margin-bottom: $space-sm;
+  font-family: $font-display;
+  font-size: 1.5rem;
+  font-weight: 600;
+  line-height: 1.15;
+}
+
+.service__desc {
+  margin: 0;
+  max-width: 36rem;
+  color: $color-text-muted;
 }

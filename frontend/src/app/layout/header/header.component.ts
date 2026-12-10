@@ -11,11 +11,8 @@ import { SITE, ROUTES } from '@app/core/constants/site.constants';
   styleUrl: './header.component.scss',
 })
 export class HeaderComponent {
-  readonly siteName = SITE.name;
-  readonly logoPath = SITE.logoPath;
-  readonly routes = ROUTES;
+  readonly site = SITE;
   readonly navLinks = [
-    { path: ROUTES.home, label: 'Start' },
     { path: ROUTES.about, label: 'Über uns' },
     { path: ROUTES.angebot, label: 'Angebot' },
     { path: ROUTES.careers, label: 'Jobs & Ausbildung' },

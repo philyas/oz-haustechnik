@@ -1,22 +1,23 @@
-import { Component, OnInit, inject } from '@angular/core';
+import { Component, OnInit, signal } from '@angular/core';
 import { Meta, Title } from '@angular/platform-browser';
-import { NavigationEnd, Router, RouterOutlet } from '@angular/router';
+import { NavigationEnd, Router, RouterLink, RouterOutlet } from '@angular/router';
 import { filter, map } from 'rxjs';
-import { SITE_BASE_URL } from './core/constants/site.constants';
-import { PreloadService } from './core/services/preload.service';
+import { ROUTES, SITE, SITE_BASE_URL } from './core/constants/site.constants';
 import { FooterComponent } from './layout/footer/footer.component';
 import { HeaderComponent } from './layout/header/header.component';
-import { PreloadComponent } from './layout/preload/preload.component';
 
 @Component({
   selector: 'app-root',
   standalone: true,
-  imports: [RouterOutlet, HeaderComponent, FooterComponent, PreloadComponent],
+  imports: [RouterOutlet, RouterLink, HeaderComponent, FooterComponent],
   templateUrl: './app.component.html',
   styleUrl: './app.component.scss',
 })
 export class AppComponent implements OnInit {
-  readonly preload = inject(PreloadService);
+  readonly site = SITE;
+  readonly routes = ROUTES;
+  /** Auf der Angebotsseite stört die Schnellkontakt-Leiste den Rechner */
+  readonly showCallbar = signal(true);
 
   constructor(
     private router: Router,
@@ -39,7 +40,10 @@ export class AppComponent implements OnInit {
     this.router.events
       .pipe(
         filter((e): e is NavigationEnd => e instanceof NavigationEnd),
-        map(() => this.getSeoFromRoute())
+        map((e) => {
+          this.showCallbar.set(!e.urlAfterRedirects.startsWith('/' + ROUTES.angebot));
+          return this.getSeoFromRoute();
+        })
       )
       .subscribe(setSeo);
 

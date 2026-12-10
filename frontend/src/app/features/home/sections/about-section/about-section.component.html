@@ -1,38 +1,39 @@
-<section class="about" appAnimateOnScroll aria-labelledby="about-heading">
+<section class="about" aria-labelledby="about-heading">
   <div class="about__inner">
-    <div class="about__grid">
-      <div class="about__media">
-        <img
-          [src]="aboutImageUrl"
-          alt="Handwerker bei der Arbeit – OZ Haustechnik"
-          class="about__img"
-          width="600"
-          height="400"
-          loading="lazy"
-        />
+    <div class="about__main">
+      <h2 id="about-heading" class="about__title">Ein Meisterbetrieb aus dem Odenwald</h2>
+      <p class="about__text">
+        OZ Haustechnik ist ein inhabergeführter Handwerksbetrieb mit Sitz in Michelstadt,
+        eingetragen in die Handwerksrolle der Handwerkskammer Frankfurt-Rhein-Main.
+        Ihr Ansprechpartner ist Inhaber {{ site.owner }}.
+      </p>
+      <p class="about__text">
+        Was andere Kunden über uns schreiben, finden Sie in unserem Google-Profil.
+      </p>
+      <div class="about__links">
+        <a [href]="site.googleMapsUrl" class="btn btn--on-dark" target="_blank" rel="noopener noreferrer">
+          Bewertungen bei Google lesen
+        </a>
+        <a [routerLink]="['/', routes.about]" class="about__more">Mehr über uns</a>
       </div>
-      <div class="about__content">
-        <h2 id="about-heading" class="about__title">Wir stellen uns vor</h2>
-        <p class="about__lead">
-          Unser Team besteht aus erfahrenen Experten, die stets die höchsten Standards
-          bei allen Heizungs- und Sanitärdienstleistungen erfüllen.
-        </p>
-        <ul class="about__list">
-          <li class="about__item">
-            <strong>Erfahrene Techniker</strong> – Hochqualifiziert in der Heizungs- und
-            Sanitärbranche.
-          </li>
-          <li class="about__item">
-            <strong>Persönlicher Ansatz</strong> – Wir verstehen Ihre Bedürfnisse und
-            bieten maßgeschneiderte Lösungen.
-          </li>
-          <li class="about__item">
-            <strong>Kundenorientierung</strong> – Zufriedenheit und Erreichbarkeit stehen
-            bei uns an erster Stelle.
-          </li>
-        </ul>
-        <a [routerLink]="routes.about" class="about__link">Mehr über uns</a>
-      </div>
+    </div>
+
+    <div class="about__area">
+      <img
+        class="about__img"
+        src="assets/photos/heizungsraum.jpg"
+        alt="Aufgeräumter Heizungsraum mit Wärmepumpe, Pufferspeicher und gedämmten Kupferrohren"
+        width="640"
+        height="480"
+        loading="lazy"
+      />
+      <h3 class="about__area-title">Hier sind wir im Einsatz</h3>
+      <ul class="about__places">
+        @for (place of places; track place) {
+          <li>{{ place }}</li>
+        }
+      </ul>
+      <p class="about__area-note">und im übrigen Odenwaldkreis. Fragen Sie einfach nach.</p>
     </div>
   </div>
 </section>

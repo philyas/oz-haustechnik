@@ -2,34 +2,21 @@
   <div class="header__inner">
     <a [routerLink]="['/']" class="header__brand" (click)="closeMenu()">
       <img
-        [src]="logoPath"
-        alt="{{ siteName }}"
+        [src]="site.logoPath"
+        [alt]="site.name + ' – zur Startseite'"
         class="header__logo-img"
         width="180"
         height="120"
       />
     </a>
 
-    <button
-      type="button"
-      class="header__toggle"
-      [attr.aria-expanded]="menuOpen"
-      aria-label="Menü öffnen/schließen"
-      (click)="toggleMenu()"
-    >
-      <span class="header__toggle-bar" [class.header__toggle-bar--open]="menuOpen"></span>
-      <span class="header__toggle-bar" [class.header__toggle-bar--open]="menuOpen"></span>
-      <span class="header__toggle-bar" [class.header__toggle-bar--open]="menuOpen"></span>
-    </button>
-
-    <nav class="header__nav" [class.header__nav--open]="menuOpen">
+    <nav class="header__nav" [class.header__nav--open]="menuOpen" aria-label="Hauptnavigation">
       <ul class="header__list">
         @for (link of navLinks; track link.path) {
-          <li class="header__item">
+          <li>
             <a
-              [routerLink]="link.path"
+              [routerLink]="['/', link.path]"
               routerLinkActive="header__link--active"
-              [routerLinkActiveOptions]="{ exact: link.path === '' }"
               class="header__link"
               (click)="closeMenu()"
             >
@@ -39,5 +26,22 @@
         }
       </ul>
     </nav>
+
+    <a class="header__phone" [href]="site.phoneLink">
+      <svg class="header__phone-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.8 19.8 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.9.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+      {{ site.phone }}
+    </a>
+
+    <button
+      type="button"
+      class="header__toggle"
+      [attr.aria-expanded]="menuOpen"
+      [attr.aria-label]="menuOpen ? 'Menü schließen' : 'Menü öffnen'"
+      (click)="toggleMenu()"
+    >
+      <span class="header__toggle-bar" [class.header__toggle-bar--open]="menuOpen"></span>
+      <span class="header__toggle-bar" [class.header__toggle-bar--open]="menuOpen"></span>
+      <span class="header__toggle-bar" [class.header__toggle-bar--open]="menuOpen"></span>
+    </button>
   </div>
 </header>

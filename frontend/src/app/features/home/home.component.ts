@@ -5,7 +5,6 @@ import { HeroSectionComponent } from './sections/hero-section/hero-section.compo
 import { ServicesSectionComponent } from './sections/services-section/services-section.component';
 import { AboutSectionComponent } from './sections/about-section/about-section.component';
 import { PartnersSectionComponent } from './sections/partners-section/partners-section.component';
-import { TestimonialsSectionComponent } from './sections/testimonials-section/testimonials-section.component';
 import { ContactSectionComponent } from './sections/contact-section/contact-section.component';
 
 @Component({
@@ -17,7 +16,6 @@ import { ContactSectionComponent } from './sections/contact-section/contact-sect
     ServicesSectionComponent,
     AboutSectionComponent,
     PartnersSectionComponent,
-    TestimonialsSectionComponent,
     ContactSectionComponent,
   ],
   templateUrl: './home.component.html',

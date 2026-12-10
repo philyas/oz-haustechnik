@@ -5,12 +5,12 @@ export const routeSeo = {
   home: {
     title: 'OZ Haustechnik – Heizung & Sanitär | Michelstadt',
     description:
-      'Ihr Partner für Heizungs- und Sanitärarbeiten: Reparaturen, Wartung, Modernisierung. 24/7 Notfallservice. OZ Haustechnik in Michelstadt.',
+      'Meisterbetrieb für Heizung und Sanitär in Michelstadt: Reparatur, Wartung, Heizungstausch und Wärmepumpen im Odenwaldkreis. Notdienst rund um die Uhr: 0151 11519151.',
   },
   about: {
     title: 'Über uns | OZ Haustechnik Michelstadt',
     description:
-      'Lernen Sie OZ Haustechnik kennen: Ihr zuverlässiger Partner für Heizung und Sanitär in Michelstadt und Umgebung.',
+      'OZ Haustechnik ist ein Meisterbetrieb für Heizung, Sanitär und Klima in Michelstadt. Inhaber Ömer Özcicek, Einsatzgebiet Odenwaldkreis.',
   },
   careers: {
     title: 'Jobs & Ausbildung im SHK-Handwerk | OZ Haustechnik Michelstadt',
@@ -19,12 +19,12 @@ export const routeSeo = {
   contact: {
     title: 'Kontakt | OZ Haustechnik – Heizung & Sanitär',
     description:
-      'Kontaktieren Sie OZ Haustechnik in Michelstadt. Heizung, Sanitär, Notdienst – wir sind für Sie da.',
+      'OZ Haustechnik in Michelstadt: Telefon 0151 11519151, Mo–Sa 8–22 Uhr, im Notfall rund um die Uhr. E-Mail info@oz-haustechnik.de.',
   },
   quote: {
     title: 'Angebot anfragen | OZ Haustechnik',
     description:
-      'Unverbindliches Angebot für Heizungs- und Sanitärarbeiten in Michelstadt. Jetzt anfragen.',
+      'Kosten für Reparatur, Wartung oder Heizungstausch in wenigen Schritten einschätzen und unverbindlich ein Angebot von OZ Haustechnik anfragen.',
   },
   imprint: {
     title: 'Impressum | OZ Haustechnik',

@@ -1,33 +1,44 @@
-<main class="page about-page">
-  <div class="page__inner" appAnimateOnScroll>
+<main class="page">
+  <div class="page__inner">
     <h1 class="page__title">Über uns</h1>
     <p class="page__lead">
-      Unser Team besteht aus erfahrenen Experten, die stets die höchsten Standards
-      bei allen Heizungs- und Sanitärdienstleistungen erfüllen.
+      OZ Haustechnik ist ein Meisterbetrieb für Heizung, Sanitär und Klima mit Sitz in
+      Michelstadt. Inhaber ist {{ site.owner }}.
     </p>
 
-    <section class="about-page__block" appAnimateOnScroll>
-      <h2 class="about-page__subtitle">Unsere Geschichte</h2>
-      <p class="about-page__text">
-        Mit Leidenschaft für sicheres Heizen, klares Wasser und zuverlässige Technik
-        stehen wir in Michelstadt und Umgebung an Ihrer Seite. Ob Neubau, Sanierung
-        oder Notfall – wir liefern Handwerk auf Augenhöhe, transparent und termingerecht.
+    <section class="block" aria-labelledby="about-work">
+      <h2 id="about-work" class="block__title">Was wir machen</h2>
+      <p>
+        Wir reparieren, warten und erneuern Heizungs- und Sanitäranlagen. Dazu gehören der
+        Notdienst bei Ausfällen, die regelmäßige Wartung, der Tausch alter Heizungen gegen
+        Wärmepumpen oder moderne Gas- und Ölheizungen sowie die Installation bei Neubau und
+        Sanierung.
+      </p>
+      <p>
+        Wir arbeiten in Einfamilienhäusern, Mehrfamilienhäusern und Gewerbeobjekten.
       </p>
     </section>
 
-    <section class="about-page__block" appAnimateOnScroll>
-      <h2 class="about-page__subtitle">Einsatzgebiete</h2>
-      <p class="about-page__text">
-        Wir sind in <strong>Michelstadt</strong> und im <strong>Odenwaldkreis</strong> für Sie da –
-        unter anderem in Erbach, Bad König, Beerfelden, Höchst, Mossautal und der weiteren
-        Umgebung. Ob Einfamilienhaus, Mehrfamilienhaus oder gewerbliches Objekt: Neubau,
-        Sanierung, Heizungstausch oder Notfall – wir kommen zu Ihnen.
+    <section class="block" aria-labelledby="about-area">
+      <h2 id="about-area" class="block__title">Einsatzgebiet</h2>
+      <p>
+        Michelstadt, Erbach, Bad König, Beerfelden, Höchst, Mossautal und der übrige
+        Odenwaldkreis. Ihr Ort ist nicht dabei? Rufen Sie trotzdem an.
       </p>
-      <ul class="about-page__list about-page__list--compact">
-        <li class="about-page__item"><strong>Region:</strong> Michelstadt, Erbach, Bad König, Beerfelden, Höchst, Mossautal, Odenwaldkreis</li>
-        <li class="about-page__item"><strong>Objektarten:</strong> Wohngebäude, Mehrfamilienhäuser, Gewerbe</li>
-        <li class="about-page__item"><strong>Einsätze:</strong> Neubau, Sanierung, Heizungsmodernisierung, Wartung, Notdienst</li>
-      </ul>
     </section>
+
+    <section class="block" aria-labelledby="about-qualification">
+      <h2 id="about-qualification" class="block__title">Qualifikation</h2>
+      <p>
+        Eingetragen in die Handwerksrolle der Handwerkskammer Frankfurt-Rhein-Main.
+        Berufsbezeichnung: Heizungsbauer und Installateur. Alle Angaben finden Sie im
+        <a [routerLink]="['/', routes.imprint]">Impressum</a>.
+      </p>
+    </section>
+
+    <div class="page__actions">
+      <a class="btn btn--primary" [href]="site.phoneLink">{{ site.phone }} anrufen</a>
+      <a class="btn btn--outline" [routerLink]="['/', routes.angebot]">Angebot anfragen</a>
+    </div>
   </div>
 </main>

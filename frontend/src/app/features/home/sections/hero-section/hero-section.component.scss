@@ -2,42 +2,19 @@
 
 .hero {
   position: relative;
-  height: 100vh;
-  min-height: 100vh;
-  margin-top: 84px;
   display: flex;
   align-items: center;
-  justify-content: center;
-  padding: $space-2xl $space-lg $space-2xl;
+  min-height: min(calc(100svh - 84px), 46rem);
+  margin-top: 84px;
+  padding: $space-3xl $space-lg;
   overflow: hidden;
+  background: $color-ink;
+  color: $color-white;
   @media (min-width: $bp-md) {
+    min-height: min(calc(100svh - 96px), 44rem);
     margin-top: 96px;
-    padding: $space-3xl $space-2xl $space-3xl;
+    padding: $space-4xl $space-xl;
   }
-}
-
-.hero__bg {
-  position: absolute;
-  inset: 0;
-}
-
-.hero__preview {
-  position: absolute;
-  inset: 0;
-  background:
-    linear-gradient(
-      180deg,
-      rgba(0, 0, 0, 0.6) 0%,
-      rgba(0, 0, 0, 0.4) 50%,
-      rgba(0, 0, 0, 0.6) 100%
-    ),
-    linear-gradient(
-      135deg,
-      rgba($color-primary-dark, 0.7) 0%,
-      rgba($color-text, 0.5) 50%,
-      rgba($color-primary-dark, 0.6) 100%
-    );
-  transition: opacity 0.6s ease-out;
 }
 
 .hero__video {
@@ -46,7 +23,7 @@
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: center top;
+  object-position: 70% center;
   opacity: 0;
   transition: opacity 0.8s ease-out;
 }
@@ -55,155 +32,60 @@
   opacity: 1;
 }
 
-.hero--video-ready .hero__preview {
-  opacity: 0;
-  pointer-events: none;
-}
-
-.hero__overlay {
+// Links dunkel für den Text, rechts bleibt das Video sichtbar
+.hero__shade {
   position: absolute;
   inset: 0;
   background:
-    linear-gradient(
-      180deg,
-      rgba(0, 0, 0, 0.5) 0%,
-      rgba(0, 0, 0, 0.35) 40%,
-      rgba(0, 0, 0, 0.5) 100%
-    ),
-    linear-gradient(
-      135deg,
-      rgba($color-primary-dark, 0.55) 0%,
-      rgba($color-text, 0.6) 50%,
-      rgba($color-primary-dark, 0.5) 100%
-    );
+    linear-gradient(90deg, rgba($color-ink, 0.94) 0%, rgba($color-ink, 0.82) 45%, rgba($color-ink, 0.35) 100%);
+  @media (max-width: ($bp-md - 1px)) {
+    background: rgba($color-ink, 0.82);
+  }
 }
 
 .hero__content {
   position: relative;
-  z-index: 1;
+  width: 100%;
   max-width: $container-max;
   margin: 0 auto;
-  text-align: center;
-  color: $color-white;
 }
 
 .hero__title {
-  margin: 0 auto $space-2xl;
-  line-height: 0;
-  display: flex;
-  justify-content: center;
+  max-width: 12ch;
+  margin-bottom: $space-lg;
+  font-size: clamp(2.75rem, 7vw, 5rem);
+  line-height: 0.98;
+  color: $color-white;
 }
 
-.hero__logo {
-  display: block;
-  max-width: min(520px, 88vw);
-  width: auto;
-  height: auto;
-  max-height: 14rem;
-  object-fit: contain;
-  margin: 0 auto;
-  filter: brightness(0) invert(1) drop-shadow(0 2px 12px rgba(0, 0, 0, 0.25));
-}
-
-.hero__tagline {
-  margin: 0 0 $space-sm;
-  font-size: clamp(1rem, 2.5vw, 1.25rem);
-  font-weight: 500;
-  opacity: 0.95;
-}
-
-.hero__intro {
-  margin: 0 0 $space-xl;
-  font-size: 1rem;
-  line-height: 1.6;
-  opacity: 0.9;
-  max-width: 36ch;
-  margin-left: auto;
-  margin-right: auto;
+.hero__lead {
+  max-width: 34rem;
+  margin-bottom: $space-xl;
+  font-size: clamp(1.125rem, 2vw, 1.3rem);
+  line-height: 1.5;
+  color: $color-text-on-dark;
 }
 
 .hero__actions {
   display: flex;
   flex-wrap: wrap;
   gap: $space-md;
-  justify-content: center;
-}
+  margin-bottom: $space-xl;
 
-.hero__btn {
-  position: relative;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 15.5rem;
-  min-width: 15.5rem;
-  padding: $space-md $space-xl;
-  font-size: 1rem;
-  font-weight: 600;
-  text-decoration: none;
-  border-radius: $radius-md;
-  cursor: pointer;
-  border: 2px solid transparent;
-  overflow: hidden;
-  white-space: nowrap;
-  box-sizing: border-box;
-  @media (min-width: $bp-md) {
-    padding: $space-md $space-2xl;
+  .btn--primary {
+    font-variant-numeric: tabular-nums;
   }
-  &::before {
-    content: '';
-    position: absolute;
-    left: 0;
-    top: 0;
-    width: 100%;
-    height: 100%;
-    transform: scaleX(0);
-    transform-origin: left center;
-    transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1);
-    z-index: 0;
+
+  @media (max-width: ($bp-sm - 1px)) {
+    .btn {
+      width: 100%;
+    }
   }
 }
 
-.hero__btn-text {
-  position: relative;
-  z-index: 1;
-}
-
-.hero__btn--primary {
-  background: $color-primary;
-  color: $color-white;
-  border-color: $color-primary;
-  &::before {
-    background: linear-gradient(
-      90deg,
-      $color-primary-dark 0%,
-      $color-primary-tagline 50%,
-      $color-primary 100%
-    );
-  }
-  &:hover::before {
-    transform: scaleX(1);
-  }
-  &:hover {
-    box-shadow: 0 8px 25px rgba($color-primary, 0.35);
-  }
-}
-
-.hero__btn--secondary {
-  background: transparent;
-  color: $color-white;
-  border-color: rgba(255, 255, 255, 0.6);
-  &::before {
-    background: linear-gradient(
-      90deg,
-      rgba(255, 255, 255, 0.08) 0%,
-      rgba(255, 255, 255, 0.25) 50%,
-      rgba(255, 255, 255, 0.12) 100%
-    );
-  }
-  &:hover::before {
-    transform: scaleX(1);
-  }
-  &:hover {
-    border-color: $color-white;
-  }
+.hero__emergency {
+  max-width: 34rem;
+  padding-left: $space-md;
+  border-left: 3px solid $color-copper-on-dark;
+  color: $color-text-on-dark;
 }

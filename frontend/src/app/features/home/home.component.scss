@@ -1,22 +1,27 @@
-.home {
-  min-height: 100vh;
-}
+@use 'styles/variables' as *;
 
 .careers-teaser {
-  max-width: 69rem;
+  padding: $space-2xl $space-lg;
+  @media (min-width: $bp-md) {
+    padding: $space-3xl $space-xl;
+  }
+}
+
+.careers-teaser__inner {
+  max-width: $container-max;
   margin: 0 auto;
-  padding: clamp(1.5rem, 4vw, 3rem);
   display: flex;
   flex-wrap: wrap;
-  gap: 1.25rem 2rem;
   align-items: center;
   justify-content: space-between;
-  background: #eaf3fa;
-  color: #09375a;
-  border-inline-start: 4px solid #0074af;
+  gap: $space-lg $space-2xl;
 
-  h2 { font-size: clamp(1.35rem, 3vw, 2rem); }
-  p { margin: .5rem 0 0; }
-  a { font-weight: 700; text-underline-offset: .25em; }
-  span { margin-inline-start: .25rem; }
+  p {
+    margin: $space-sm 0 0;
+    color: $color-text-muted;
+  }
+}
+
+.careers-teaser__title {
+  font-size: clamp(1.6rem, 3vw, 2.1rem);
 }

@@ -1,57 +1,50 @@
 import { Component } from '@angular/core';
-import { CommonModule } from '@angular/common';
 import { RouterLink } from '@angular/router';
 import { ServiceItem } from '@app/core/models/service.model';
 import { ROUTES } from '@app/core/constants/site.constants';
-import { AnimateOnScrollDirective } from '@app/core/directives/animate-on-scroll.directive';
 
 @Component({
   selector: 'app-services-section',
   standalone: true,
-  imports: [CommonModule, RouterLink, AnimateOnScrollDirective],
+  imports: [RouterLink],
   templateUrl: './services-section.component.html',
   styleUrl: './services-section.component.scss',
 })
 export class ServicesSectionComponent {
   readonly routes = ROUTES;
-  readonly sectionTitle = 'Unsere Leistungen';
-  readonly sectionSubtitle =
-    'Von der Reparatur bis zur Modernisierung – wir sorgen für Ihre Heizungs- und Sanitäranlagen.';
 
   readonly services: ServiceItem[] = [
     {
       id: 'reparatur',
-      title: 'Reparaturen & Notfall',
+      title: 'Reparatur und Notdienst',
       description:
-        'Unser Expertenteam behebt schnell und effizient alle Probleme. 24/7 Notfallreparaturen – Sie erhalten im Ernstfall schnelle Hilfe.',
-      icon: 'wrench',
-      imageUrl:
-        'https://images.unsplash.com/photo-1504148455328-c376907d081c?w=800&q=80',
+        'Die Heizung bleibt kalt, das Warmwasser fällt aus oder eine Leitung ist undicht? Rufen Sie an – wir kommen so schnell wie möglich vorbei. Im Notfall auch nachts und am Wochenende.',
+      image: 'assets/photos/reparatur.jpg',
+      imageAlt: 'Hände in Arbeitshandschuhen ziehen eine Verschraubung an Kupferrohren unter einem Waschbecken fest',
     },
     {
       id: 'wartung',
       title: 'Wartung',
       description:
-        'Regelmäßige Wartung für einwandfreie Funktion. Wir prüfen Systemleistung und Effizienz Ihrer Heizungs- und Sanitärsysteme.',
-      icon: 'clipboard-check',
-      imageUrl: 'assets/services/wartung.jpg',
+        'Eine regelmäßige Wartung hält Heizung und Warmwasser zuverlässig und sparsam. Wir reinigen die Anlage, prüfen die Sicherheitseinrichtungen und stellen sie richtig ein.',
+      image: 'assets/photos/wartung.jpg',
+      imageAlt: 'Wartung einer geöffneten Gas-Brennwerttherme mit einem Abgasmessgerät',
     },
     {
       id: 'modernisierung',
-      title: 'Modernisierung',
+      title: 'Heizungstausch und neue Anlagen',
       description:
-        'Wärmepumpen, Gas- und Ölheizungen, Warmwasserbereiter – maßgeschneiderte Installationen für Zuhause oder Büro.',
-      icon: 'home',
-      imageUrl: 'assets/services/modernisierung.webp',
+        'Wärmepumpe, Gas- oder Ölheizung, Warmwasserbereiter: Wir planen die passende Technik für Ihr Haus, bauen sie ein und nehmen sie in Betrieb.',
+      image: 'assets/photos/waermepumpe.jpg',
+      imageAlt: 'Außengerät einer Wärmepumpe neben einem Einfamilienhaus im Odenwald',
     },
     {
       id: 'beratung',
-      title: 'Energieeffizienz & Beratung',
+      title: 'Beratung vor Ort',
       description:
-        'Umfassende Beratung: Energiekosten senken, Verbrauch reduzieren. Wir zeigen die besten Lösungen für Ihre Bedürfnisse.',
-      icon: 'lightbulb',
-      imageUrl:
-        'https://images.unsplash.com/photo-1558036117-15d82a90b9b1?w=800&q=80',
+        'Lohnt sich eine Wärmepumpe bei Ihnen? Wo verliert die Anlage Energie? Wir sehen uns Ihre Heizung an und sagen Ihnen, was sich für Sie rechnet.',
+      image: 'assets/photos/beratung.jpg',
+      imageAlt: 'Ein Installateur erklärt einem Hausbesitzer die alte Ölheizung im Keller',
     },
   ];
 }

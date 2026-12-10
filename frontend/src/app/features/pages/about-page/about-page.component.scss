@@ -1,79 +1,46 @@
 @use 'styles/variables' as *;
 
 .page {
-  padding: calc(80px + $space-2xl) $space-lg $space-3xl;
+  padding: calc(96px + $space-2xl) $space-lg $space-3xl;
 }
 
 .page__inner {
-  max-width: $container-max;
+  max-width: 44rem;
   margin: 0 auto;
 }
 
 .page__title {
-  margin: 0 0 $space-md;
-  font-family: $font-display;
-  font-size: clamp(1.75rem, 4vw, 2.25rem);
-  font-weight: 700;
-  color: $color-text;
+  margin-bottom: $space-md;
+  font-size: clamp(2.5rem, 6vw, 3.5rem);
 }
 
 .page__lead {
-  margin: 0 0 $space-xl;
-  font-size: 1.125rem;
-  line-height: 1.6;
-  color: $color-text-muted;
-}
-
-.about-page__block {
   margin-bottom: $space-2xl;
-}
-
-.about-page__subtitle {
-  margin: 0 0 $space-md;
-  font-family: $font-display;
   font-size: 1.25rem;
-  font-weight: 700;
-  color: $color-text;
+  line-height: 1.5;
 }
 
-.about-page__text {
-  margin: 0;
-  font-size: 1rem;
-  line-height: 1.7;
-  color: $color-text-muted;
+.block {
+  padding: $space-lg 0;
+  border-top: 1px solid $color-line;
+
+  p {
+    color: $color-text-muted;
+  }
+  a {
+    color: $color-primary;
+    text-underline-offset: 0.15em;
+  }
 }
 
-.about-page__list {
-  list-style: none;
-  margin: 0;
-  padding: 0;
+.block__title {
+  margin-bottom: $space-sm;
+  font-size: 1.6rem;
+}
+
+.page__actions {
   display: flex;
-  flex-direction: column;
+  flex-wrap: wrap;
   gap: $space-md;
-}
-
-.about-page__item {
-  font-size: 1rem;
-  line-height: 1.6;
-  color: $color-text;
-  padding-left: $space-lg;
-  position: relative;
-  &::before {
-    content: '';
-    position: absolute;
-    left: 0;
-    top: 0.5em;
-    width: 6px;
-    height: 6px;
-    background: $color-primary;
-    border-radius: 50%;
-  }
-  strong {
-    color: $color-text;
-  }
-}
-
-.about-page__list--compact {
-  gap: $space-sm;
-  margin-top: $space-md;
+  margin-top: $space-xl;
 }

@@ -1,15 +1,16 @@
 <main class="home">
   <app-hero-section />
   <app-services-section />
-  <section class="careers-teaser" aria-labelledby="careers-teaser-title">
-    <div>
-      <h2 id="careers-teaser-title">Wir suchen Verstärkung in Michelstadt</h2>
-      <p>Starte deine Ausbildung bei uns oder bring deine Erfahrung als SHK-Fachkraft ein.</p>
-    </div>
-    <a [routerLink]="['/', routes.careers]">Jobs &amp; Ausbildung ansehen <span aria-hidden="true">→</span></a>
-  </section>
   <app-about-section />
   <app-partners-section />
-  <app-testimonials-section />
+  <section class="careers-teaser" aria-labelledby="careers-teaser-title">
+    <div class="careers-teaser__inner">
+      <div>
+        <h2 id="careers-teaser-title" class="careers-teaser__title">Wir bilden aus und stellen ein</h2>
+        <p>Ausbildung zum Anlagenmechaniker SHK oder Einstieg als Fachkraft – in Michelstadt.</p>
+      </div>
+      <a class="btn btn--outline" [routerLink]="['/', routes.careers]">Stellen ansehen</a>
+    </div>
+  </section>
   <app-contact-section />
 </main>

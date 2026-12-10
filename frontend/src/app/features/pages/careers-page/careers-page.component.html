@@ -1,11 +1,10 @@
 <main class="careers">
   <header class="intro">
     <div class="intro__copy">
-      <p class="location">Michelstadt · Odenwald</p>
       <h1>Jobs &amp; Ausbildung</h1>
-      <p>Vom ersten Handgriff bis zur fertigen Anlage: Bei OZ Haustechnik arbeitest du mit unserem Team an Heizungen, Bädern und Wärmepumpen.</p>
+      <p>Bei OZ Haustechnik in Michelstadt arbeitest du an Heizungen, Bädern und Wärmepumpen – vom ersten Handgriff bis zur fertigen Anlage.</p>
     </div>
-    <img src="assets/services/wartung.jpg" alt="Arbeit mit einem Schraubenschlüssel an einer Heizungsanlage" />
+    <img src="assets/photos/ausbildung.jpg" alt="Ein Auszubildender verpresst ein Kupferrohr an einer Vorwandinstallation im Rohbau" width="1000" height="753" />
   </header>
 
   <div class="positions">
@@ -20,13 +19,13 @@
           <h3>Das bieten wir dir</h3>
           <p>{{ position.benefits }}</p>
         </details>
-        <a class="apply" [href]="position.emailLink">{{ position.action }} <span aria-hidden="true">↗</span></a>
+        <a class="apply" [href]="position.emailLink">{{ position.action }}</a>
       </article>
     }
   </div>
   <section class="questions">
     <h2>Fragen zur Bewerbung?</h2>
-    <p>Ruf uns an unter <a [href]="'tel:' + site.phone.replaceAll(' ', '')">{{ site.phone }}</a>
+    <p>Ruf uns an unter <a [href]="site.phoneLink">{{ site.phone }}</a>
       oder schreib an <a [href]="'mailto:' + site.email">{{ site.email }}</a>.</p>
   </section>
 </main>

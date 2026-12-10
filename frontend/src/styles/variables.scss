@@ -1,30 +1,28 @@
-// Styleguide – Farben aus dem OZ Haustechnik Logo
-// O (Blauverlauf), HAUSTECHNIK (Dunkelgrau), Icons (Solar/Grün/Wellen), Tagline (Blau)
+// Styleguide OZ Haustechnik
+// Basis: Nachtblau und Markenblau aus dem Logo, Rohrstahl-Grau als Fläche,
+// Kupfer (wie Kupferrohr) sparsam nur für Notdienst-Hinweise.
 
-// Primär – Blau (O, Wellen, Tagline)
-$color-primary: hsl(200, 100%, 50%);
-$color-primary-dark: hsl(208, 100%, 30%);
-$color-primary-light: hsl(200, 100%, 65%);
-$color-primary-tagline: hsl(210, 100%, 35%);
+// Marke
+$color-ink: #0f2c4c; // Nachtblau – Überschriften, dunkle Flächen
+$color-primary: #0a6bc2; // Markenblau aus dem „O“ – Links, Hauptbuttons
+$color-primary-dark: #0b4f8f;
+$color-primary-light: #4c9be0;
+$color-primary-tagline: $color-primary-dark;
+$color-copper: #a0541f; // Kupfer – nur Notdienst
+$color-copper-on-dark: #d4884f;
 
-// Sekundär – Grün (Haus, Blatt, Nachhaltigkeit)
-$color-secondary: hsl(120, 50%, 45%);
-$color-secondary-light: hsl(100, 50%, 60%);
+// Text
+$color-text: #1d2935;
+$color-text-muted: #51606e;
+$color-text-on-dark: #dbe5ee;
 
-// Akzent – Gelb/Orange (Sonne, Solar)
-$color-accent: hsl(39, 100%, 60%);
-$color-accent-dark: hsl(38, 100%, 50%);
-
-// Text – Charcoal wie im Logo (Z, HAUSTECHNIK)
-$color-text: #333333;
-$color-text-muted: #5a5a5a;
-
-// Hintergründe
-$color-bg: #fafafa;
-$color-bg-alt: #f0f4f8;
-$color-footer-bg: hsl(208, 100%, 18%);
-$color-footer-text: #cbd5e1;
+// Flächen
 $color-white: #ffffff;
+$color-bg: #f6f8fa;
+$color-bg-alt: #e9eef2; // Rohrstahl
+$color-line: #d3dce4;
+$color-footer-bg: $color-ink;
+$color-footer-text: $color-text-on-dark;
 
 // Spacing
 $space-xs: 0.25rem;
@@ -34,12 +32,13 @@ $space-lg: 1.5rem;
 $space-xl: 2rem;
 $space-2xl: 3rem;
 $space-3xl: 4rem;
+$space-4xl: 6rem;
 
 // Layout
 $container-max: 72rem;
-$radius-sm: 6px;
-$radius-md: 10px;
-$radius-lg: 16px;
+$radius-sm: 3px;
+$radius-md: 4px;
+$radius-lg: 6px;
 
 // Breakpoints
 $bp-sm: 640px;
@@ -47,6 +46,6 @@ $bp-md: 768px;
 $bp-lg: 1024px;
 $bp-xl: 1280px;
 
-// Typography – klar, modern sans (wie im Logo)
-$font-sans: 'DM Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
-$font-display: 'Outfit', $font-sans;
+// Typografie – Barlow ist an DIN angelehnt (Typenschilder, technische Zeichnungen)
+$font-sans: 'Barlow', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+$font-display: 'Barlow Condensed', 'Arial Narrow', $font-sans;
