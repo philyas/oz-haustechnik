@@ -2,7 +2,7 @@
  * Site-wide constants for OZ Haustechnik
  */
 /** Production URL – für Canonical, Open Graph, Sitemap (ohne trailing slash) */
-export const SITE_BASE_URL = 'https://www.oz-haustechnik.de';
+export const SITE_BASE_URL = 'https://www.ozhaustechnik.de';
 
 export const SITE = {
   name: 'OZ Haustechnik',
